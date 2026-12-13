@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "images": {
+    "zelka-cape": {
+      "file": "images/zelka/cape.svg",
+      "width": 110,
+      "height": 90
+    },
+    "zelka-hair": {
+      "file": "images/zelka/hair.svg",
+      "width": 120,
+      "height": 70
+    },
+    "zelka-body": {
+      "file": "images/zelka/body.svg",
+      "width": 150,
+      "height": 120
+    },
+    "zelka-victory": {
+      "file": "images/zelka/victory.svg",
+      "width": 200,
+      "height": 240
+    },
+    "shot-puff": {
+      "file": "images/projectiles/puff.svg",
+      "width": 40,
+      "height": 30
+    },
+    "bullet-cream": {
+      "file": "images/projectiles/cream.svg",
+      "width": 34,
+      "height": 34
+    },
+    "bullet-round": {
+      "file": "images/projectiles/round.svg",
+      "width": 26,
+      "height": 26
+    },
+    "fx-telegraph": {
+      "file": "images/fx/telegraph.svg",
+      "width": 64,
+      "height": 64
+    },
+    "enemy-apple": {
+      "file": "images/enemies/apple.svg",
+      "width": 96,
+      "height": 80
+    },
+    "enemy-blueberry": {
+      "file": "images/enemies/blueberry.svg",
+      "width": 96,
+      "height": 80
+    },
+    "enemy-pumpkin": {
+      "file": "images/enemies/pumpkin.svg",
+      "width": 120,
+      "height": 100
+    },
+    "enemy-cream": {
+      "file": "images/enemies/cream.svg",
+      "width": 100,
+      "height": 90
+    },
+    "enemy-tart": {
+      "file": "images/enemies/tart.svg",
+      "width": 52,
+      "height": 46
+    },
+    "enemy-meringue": {
+      "file": "images/enemies/meringue.svg",
+      "width": 100,
+      "height": 100
+    },
+    "enemy-meringue-small": {
+      "file": "images/enemies/meringue-small.svg",
+      "width": 56,
+      "height": 56
+    },
+    "enemy-shielded": {
+      "file": "images/enemies/shielded.svg",
+      "width": 100,
+      "height": 86
+    },
+    "enemy-shield": {
+      "file": "images/enemies/shield-tin.svg",
+      "width": 34,
+      "height": 90
+    },
+    "costume-berlin": {
+      "file": "images/enemies/costume-berlin.svg",
+      "width": 60,
+      "height": 40
+    },
+    "costume-sequins": {
+      "file": "images/enemies/costume-sequins.svg",
+      "width": 80,
+      "height": 50
+    },
+    "boss-apple": {
+      "file": "images/bosses/apple.svg",
+      "width": 320,
+      "height": 260
+    },
+    "boss-currywurst": {
+      "file": "images/bosses/currywurst.svg",
+      "width": 320,
+      "height": 260
+    },
+    "boss-diva": {
+      "file": "images/bosses/diva.svg",
+      "width": 320,
+      "height": 300
+    },
+    "pu-triple": {
+      "file": "images/powerups/triple.svg",
+      "width": 64,
+      "height": 64
+    },
+    "pu-rush": {
+      "file": "images/powerups/rush.svg",
+      "width": 64,
+      "height": 64
+    },
+    "pu-shield": {
+      "file": "images/powerups/shield.svg",
+      "width": 64,
+      "height": 64
+    },
+    "pu-heart": {
+      "file": "images/powerups/heart.svg",
+      "width": 64,
+      "height": 64
+    },
+    "pu-bomb": {
+      "file": "images/powerups/bomb.svg",
+      "width": 64,
+      "height": 64
+    },
+    "fx-shield-bubble": {
+      "file": "images/fx/shield-bubble.svg",
+      "width": 170,
+      "height": 150
+    },
+    "fx-splat": {
+      "file": "images/fx/splat.svg",
+      "width": 80,
+      "height": 80
+    },
+    "fx-crumb": {
+      "file": "images/fx/crumb.svg",
+      "width": 16,
+      "height": 16
+    },
+    "fx-drop": {
+      "file": "images/fx/drop.svg",
+      "width": 14,
+      "height": 14
+    },
+    "fx-sparkle": {
+      "file": "images/fx/sparkle.svg",
+      "width": 24,
+      "height": 24
+    },
+    "hud-heart": {
+      "file": "images/ui/heart.svg",
+      "width": 40,
+      "height": 36
+    },
+    "hud-heart-empty": {
+      "file": "images/ui/heart-empty.svg",
+      "width": 40,
+      "height": 36
+    },
+    "hud-bomb": {
+      "file": "images/ui/bomb.svg",
+      "width": 36,
+      "height": 36
+    },
+    "ui-pause": {
+      "file": "images/ui/pause.svg",
+      "width": 64,
+      "height": 64
+    },
+    "ui-button": {
+      "file": "images/ui/button.svg",
+      "width": 320,
+      "height": 84
+    },
+    "flag-pl": {
+      "file": "images/ui/flag-pl.svg",
+      "width": 72,
+      "height": 48
+    },
+    "flag-en": {
+      "file": "images/ui/flag-en.svg",
+      "width": 72,
+      "height": 48
+    },
+    "logo": {
+      "file": "images/ui/logo.svg",
+      "width": 640,
+      "height": 220
+    },
+    "ui-button-round": {
+      "file": "images/ui/button-round.svg",
+      "width": 120,
+      "height": 120
+    },
+    "bg-l1-sky": {
+      "file": "images/backgrounds/l1/sky.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l1-far": {
+      "file": "images/backgrounds/l1/far.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l1-mid": {
+      "file": "images/backgrounds/l1/mid.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l1-near": {
+      "file": "images/backgrounds/l1/near.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l2-sky": {
+      "file": "images/backgrounds/l2/sky.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l2-far": {
+      "file": "images/backgrounds/l2/far.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l2-mid": {
+      "file": "images/backgrounds/l2/mid.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l2-near": {
+      "file": "images/backgrounds/l2/near.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l3-sky": {
+      "file": "images/backgrounds/l3/sky.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l3-far": {
+      "file": "images/backgrounds/l3/far.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l3-mid": {
+      "file": "images/backgrounds/l3/mid.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "bg-l3-near": {
+      "file": "images/backgrounds/l3/near.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "comic-1": {
+      "file": "images/comic/panel-1.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "comic-2": {
+      "file": "images/comic/panel-2.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "comic-3": {
+      "file": "images/comic/panel-3.svg",
+      "width": 1280,
+      "height": 720
+    },
+    "comic-4": {
+      "file": "images/comic/panel-4.svg",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "audio": {
+    "music-menu": {
+      "file": "audio/music/menu.mp3",
+      "loop": true
+    },
+    "music-l1": {
+      "file": "audio/music/level1.mp3",
+      "loop": true
+    },
+    "music-l2": {
+      "file": "audio/music/level2.mp3",
+      "loop": true
+    },
+    "music-l3": {
+      "file": "audio/music/level3.mp3",
+      "loop": true
+    },
+    "music-l3-keychange": {
+      "file": "audio/music/level3-keychange.mp3",
+      "loop": true
+    },
+    "music-boss": {
+      "file": "audio/music/boss.mp3",
+      "loop": true
+    },
+    "music-victory": {
+      "file": "audio/music/victory.mp3"
+    },
+    "sfx-shot": {
+      "file": "audio/sfx/shot.mp3"
+    },
+    "sfx-splat": {
+      "variants": ["audio/sfx/splat-1.mp3", "audio/sfx/splat-2.mp3", "audio/sfx/splat-3.mp3"]
+    },
+    "sfx-hurt": {
+      "file": "audio/sfx/hurt.mp3"
+    },
+    "sfx-pickup": {
+      "file": "audio/sfx/pickup.mp3"
+    },
+    "sfx-bomb": {
+      "file": "audio/sfx/bomb.mp3"
+    },
+    "sfx-shield-pop": {
+      "file": "audio/sfx/shield-pop.mp3"
+    },
+    "sfx-boss-hit": {
+      "file": "audio/sfx/boss-hit.mp3"
+    },
+    "sfx-boss-phase": {
+      "file": "audio/sfx/boss-phase.mp3"
+    },
+    "sfx-boss-defeat": {
+      "file": "audio/sfx/boss-defeat.mp3"
+    },
+    "sfx-twelve-points": {
+      "file": "audio/sfx/twelve-points.mp3"
+    },
+    "sfx-click": {
+      "file": "audio/sfx/click.mp3"
+    },
+    "sfx-confirm": {
+      "file": "audio/sfx/confirm.mp3"
+    }
+  }
+}
