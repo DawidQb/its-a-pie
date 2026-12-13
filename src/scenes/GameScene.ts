@@ -4,6 +4,7 @@ import { GAME_HEIGHT, GAME_WIDTH, SceneKeys } from '../config';
 import { audio, t } from '../core/services';
 import type { StringKey } from '../i18n/i18n';
 import type { Boss, BossContext } from '../game/bosses/Boss';
+import { CurrywurstPie } from '../game/bosses/CurrywurstPie';
 import { GiantApplePie } from '../game/bosses/GiantApplePie';
 import { ENEMY_TYPES } from '../game/enemies/enemyTypes';
 import { Enemy } from '../game/entities/Enemy';
@@ -50,7 +51,7 @@ export interface GameData {
 
 const BOSSES: Record<BossId, ((ctx: BossContext) => Boss) | undefined> = {
   apple: (ctx) => new GiantApplePie(ctx),
-  currywurst: undefined,
+  currywurst: (ctx) => new CurrywurstPie(ctx),
   diva: undefined,
 };
 
@@ -265,7 +266,7 @@ export class GameScene extends Phaser.Scene {
         this.tracker.escape(s.groups);
         continue;
       }
-      enemy.spawn(s).setDepth(10);
+      enemy.spawn({ ...s, costume: this.level.costume }).setDepth(10);
     }
   }
 

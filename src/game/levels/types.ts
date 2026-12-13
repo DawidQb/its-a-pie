@@ -1,4 +1,5 @@
 import type { StringKey } from '../../i18n/i18n';
+import type { CostumeDef } from '../entities/Enemy';
 import type { WaveDef } from '../waves/types';
 
 export interface ParallaxLayerDef {
@@ -18,4 +19,6 @@ export interface LevelDef {
   background: ParallaxLayerDef[];
   waves: WaveDef[];
   boss: BossId;
+  /** Costume every pie wears in this level (PRD §9). */
+  costume?: CostumeDef;
 }

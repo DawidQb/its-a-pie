@@ -110,10 +110,11 @@ export abstract class Boss extends Phaser.GameObjects.Container {
   damage(amount: number, now: number): boolean {
     if (this.invulnerable) return false;
     this.hp -= amount;
+    // A soft tint at most ~5 times a second: no rapid white flashing (PRD §15).
     if (now > this.flashUntil) {
-      this.sprite.setTintFill(0xffffff);
-      this.flashUntil = now + 60;
-      this.ctx.scene.time.delayedCall(60, () => this.sprite.clearTint());
+      this.sprite.setTint(0xffc4dc);
+      this.flashUntil = now + 200;
+      this.ctx.scene.time.delayedCall(70, () => this.sprite.clearTint());
       this.ctx.sfx(Sfx.BossHit, 0.5);
     }
     if (this.hp <= 0) {

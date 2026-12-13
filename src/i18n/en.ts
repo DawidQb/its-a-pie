@@ -34,6 +34,8 @@ export const en: Strings = {
   'continue.info': 'The level restarts with full hearts',
   'rotate.text': 'Turn your device sideways to play!',
   'boss.apple': 'Giant Apple Pie',
+  'boss.currywurst': 'Currywurst Pie',
+  'boss.mitPommes': 'Mit Pommes!',
   'boss.warning': 'Watch out! Boss incoming!',
   'tally.title': 'Level cleared!',
   'tally.pies': 'Pies',

@@ -13,6 +13,23 @@ export interface EnemySpawn {
   /** Tracker groups this enemy belongs to (its wave, maybe a swarm). */
   groups: string[];
   drop?: PowerUpId | 'random';
+  /** Level costume drawn over the pie (PRD §9: costume overlays per level). */
+  costume?: CostumeDef;
+}
+
+export interface CostumeDef {
+  texture: string;
+  /** Anchor relative to the pie, as fractions of its size (0,0 = centre, y −0.5 = top). */
+  anchorX: number;
+  anchorY: number;
+  /** Overlay width as a fraction of the pie's width. */
+  width: number;
+}
+
+interface Attachment {
+  img: Phaser.GameObjects.Image;
+  dx: number;
+  dy: number;
 }
 
 export interface EnemyContext {
@@ -39,6 +56,8 @@ export class Enemy extends Phaser.GameObjects.Image {
   private attackTimer = 0;
   private flashUntil = 0;
   private wobbleSeed = 0;
+  private readonly attachments: Attachment[] = [];
+  private costumeImg: Phaser.GameObjects.Image | null = null;
 
   spawn(s: EnemySpawn): this {
     this.kind = s.type;
@@ -59,6 +78,39 @@ export class Enemy extends Phaser.GameObjects.Image {
       .setAlpha(1)
       .setScale(1)
       .clearTint();
+    this.attachments.length = 0;
+    this.costumeImg?.setVisible(false);
+    if (s.costume) this.wearCostume(s.costume);
+    this.syncAttachments();
+    return this;
+  }
+
+  private wearCostume(c: CostumeDef): void {
+    this.costumeImg ??= this.scene.add.image(0, 0, c.texture);
+    const img = this.costumeImg.setTexture(c.texture).setVisible(true).setAlpha(1);
+    img.setScale((this.width * c.width) / img.width);
+    this.attach(img, c.anchorX * this.width, c.anchorY * this.height);
+  }
+
+  /** Keeps an image glued to the pie (offset rotates with its wobble). */
+  attach(img: Phaser.GameObjects.Image, dx: number, dy: number): void {
+    this.attachments.push({ img, dx, dy });
+  }
+
+  private syncAttachments(): void {
+    const cos = Math.cos(this.rotation);
+    const sin = Math.sin(this.rotation);
+    for (const a of this.attachments) {
+      a.img
+        .setPosition(this.x + a.dx * cos - a.dy * sin, this.y + a.dx * sin + a.dy * cos)
+        .setRotation(this.rotation)
+        .setDepth(this.depth + 1);
+    }
+  }
+
+  setDepth(value: number): this {
+    super.setDepth(value);
+    for (const a of this.attachments ?? []) a.img.setDepth(value + 1);
     return this;
   }
 
@@ -76,6 +128,7 @@ export class Enemy extends Phaser.GameObjects.Image {
     const p = pathPosition(this.path, this.age, this.x0, this.y0);
     this.setPosition(p.x, p.y);
     this.rotation = Math.sin(this.age * 5 + this.wobbleSeed) * 0.08;
+    this.syncAttachments();
     if (this.flashUntil && now >= this.flashUntil) {
       this.flashUntil = 0;
       this.clearTint();
@@ -111,5 +164,6 @@ export class Enemy extends Phaser.GameObjects.Image {
 
   kill(): void {
     this.setActive(false).setVisible(false);
+    for (const a of this.attachments) a.img.setVisible(false);
   }
 }

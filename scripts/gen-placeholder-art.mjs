@@ -323,6 +323,52 @@ write(
   `<path d="M8 24 Q2 14 12 10 Q14 2 24 5 Q34 3 34 13 Q40 20 32 26 Z" fill="#ffffff" stroke="#d8d8e8" stroke-width="3"/>`,
 );
 
+write(
+  'boss-currywurst-pommes',
+  'bosses/currywurst-pommes.svg',
+  320,
+  260,
+  pie(320, 260, {
+    crust: '#e0a050',
+    filling: '#c0392b',
+    top: '#d9663a',
+    extra:
+      '<rect x="60" y="20" width="200" height="40" rx="20" fill="#b5532a" stroke="#3b1033" stroke-width="5" transform="rotate(-12 160 40)"/>' +
+      [70, 100, 130, 190, 220, 250]
+        .map(
+          (x, i) =>
+            `<rect x="${x}" y="${-6 + (i % 3) * 8}" width="14" height="60" rx="4" fill="#ffd54f" stroke="#3b1033" stroke-width="3" transform="rotate(${(i - 3) * 9} ${x} 40)"/>`,
+        )
+        .join(''),
+  }),
+);
+write(
+  'bullet-curry',
+  'projectiles/curry.svg',
+  30,
+  30,
+  `
+  <path d="M15 3 Q25 8 26 17 Q27 27 15 27 Q3 27 4 17 Q5 8 15 3 Z" fill="#d84315" ${stroke(3)}/>
+  <circle cx="11" cy="13" r="3.5" fill="#ffab91"/>`,
+);
+write(
+  'bullet-sausage',
+  'projectiles/sausage.svg',
+  34,
+  34,
+  `
+  <circle cx="17" cy="17" r="13" fill="#b5532a" ${stroke(3)}/>
+  <circle cx="17" cy="17" r="8" fill="#e08a5a"/>
+  <circle cx="14" cy="14" r="2" fill="#7a2e12"/><circle cx="20" cy="19" r="2" fill="#7a2e12"/>`,
+);
+write(
+  'bullet-fry',
+  'projectiles/fry.svg',
+  40,
+  14,
+  `<rect x="2" y="2" width="36" height="10" rx="4" fill="#ffd54f" ${stroke(3)}/>`,
+);
+
 // ---- Power-ups
 const bubble = (inner, color) =>
   `<circle cx="32" cy="32" r="28" fill="${color}" ${stroke(4)}/><circle cx="22" cy="20" r="7" fill="#fff" opacity="0.6"/>${inner}`;
