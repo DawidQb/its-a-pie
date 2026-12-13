@@ -39,8 +39,6 @@ export interface EnemyContext {
 
 const ESCAPE_MARGIN = 160;
 
-export type DamageSource = 'shot' | 'bomb';
-
 /** A pooled pie. Movement comes from its path; behaviour data from its type. */
 export class Enemy extends Phaser.GameObjects.Image {
   kind!: EnemyType;
@@ -168,7 +166,7 @@ export class Enemy extends Phaser.GameObjects.Image {
   }
 
   /** Applies damage; returns true when this hit destroyed the enemy. */
-  damage(amount: number, now: number, _source: DamageSource = 'shot'): boolean {
+  damage(amount: number, now: number): boolean {
     this.hp -= amount;
     if (this.hp <= 0) return true;
     this.setTintFill(0xffffff);

@@ -7,29 +7,23 @@ export interface Vec {
 }
 
 /**
- * Turns devices into game actions: move, shoot, bomb, pause. Keyboard now; touch controls
- * plug in through `setTouchTarget`, `queueBomb`, `queuePause` and `autoFire`.
+ * Turns devices into game actions: move, shoot, pause. Keyboard now; touch controls
+ * plug in through `setTouchTarget`, `queuePause` and `autoFire`.
  */
 export class InputController {
   /** Shoot all the time (touch devices). */
   autoFire = false;
   private touchTarget: Vec | null = null;
-  private bombQueued = false;
   private pauseQueued = false;
   constructor(scene: Phaser.Scene) {
     installKeyState();
     const kb = scene.input.keyboard!;
     // Stop the page from scrolling on arrows/space; state itself comes from keyState.
     kb.addCapture('UP,DOWN,LEFT,RIGHT,SPACE');
-    const onBomb = () => (this.bombQueued = true);
     const onPause = () => (this.pauseQueued = true);
-    kb.on('keydown-B', onBomb);
-    kb.on('keydown-X', onBomb);
     kb.on('keydown-P', onPause);
     kb.on('keydown-ESC', onPause);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      kb.off('keydown-B', onBomb);
-      kb.off('keydown-X', onBomb);
       kb.off('keydown-P', onPause);
       kb.off('keydown-ESC', onPause);
     });
@@ -56,19 +50,8 @@ export class InputController {
     this.touchTarget = v;
   }
 
-  queueBomb(): void {
-    this.bombQueued = true;
-  }
-
   queuePause(): void {
     this.pauseQueued = true;
-  }
-
-  /** True once per bomb press. */
-  consumeBomb(): boolean {
-    const v = this.bombQueued;
-    this.bombQueued = false;
-    return v;
   }
 
   /** True once per pause press. */
@@ -80,7 +63,6 @@ export class InputController {
 
   /** Drops presses that happened while the game wasn't listening (e.g. paused). */
   clear(): void {
-    this.bombQueued = false;
     this.pauseQueued = false;
   }
 }

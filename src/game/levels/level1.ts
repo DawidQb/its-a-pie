@@ -77,7 +77,13 @@ export const LEVEL_1: LevelDef = {
       spawns: [
         { type: 'cream', y: 0.25 },
         { type: 'tart', y: 0.7, delay: 1 },
-        { type: 'apple', y: 0.5, delay: 3, formation: { kind: 'column', count: 3 }, drop: 'bomb' },
+        {
+          type: 'apple',
+          y: 0.5,
+          delay: 3,
+          formation: { kind: 'column', count: 3 },
+          drop: 'triple',
+        },
       ],
     },
     {

@@ -53,7 +53,6 @@ The look and feel recall Flash games from around 2010: bright vector art, bouncy
 |---|---|
 | Move | Arrow keys / WASD (8 directions) |
 | Shoot | Hold Space (auto-repeat) |
-| Sprinkle Bomb | B / X |
 | Pause | P / Esc |
 | Skip comic panel | Space / Enter / click |
 
@@ -61,7 +60,6 @@ The look and feel recall Flash games from around 2010: bright vector art, bouncy
 
 - **Move:** drag anywhere on the left ~⅔ of the screen. Żelka follows the finger's movement relative to where the drag started, so the finger never covers her.
 - **Shoot:** fires automatically all the time.
-- **Bomb:** on-screen button in the bottom-right corner, showing how many bombs are stored.
 - **Pause:** on-screen button in the top-right corner.
 - **Portrait orientation:** show a friendly "rotate your device" overlay. The game is landscape only.
 
@@ -143,7 +141,6 @@ Defeated pies sometimes drop a power-up (about 8% base chance, with guaranteed d
 | **Sugar Rush** | Fire rate ×2 | 12 s |
 | **Candy Shield** | Bubble that absorbs one hit | Until hit |
 | **Heart** | +1 heart (max 5; at full health gives +500 points) | Instant |
-| **Sprinkle Bomb** | +1 stored bomb (max 3). Using one clears all enemy bullets and damages every enemy on screen | Stored |
 
 - Triple Swirl and Sugar Rush stack with each other. Picking up the same one again resets its timer.
 - The HUD shows the active power-ups with their remaining time.
@@ -199,7 +196,7 @@ The game is easy and generous:
 | **Cream Pie** | Stops and throws cream splats at Żelka (telegraphed) | 2 | 250 | L1–L3 |
 | **Mini Tarts** | Swarms in formations of 5–8 | 1 | 50 each, +500 for the whole swarm | L1–L3 |
 | **Meringue Pie** | Splits into 2 small meringues when hit | 3 → 1+1 | 200 + 100 each | L3 |
-| **Shielded Pie** | A metal pie-tin shield blocks hits from the front; vulnerable from above, from below or to bombs | 3 | 350 | L3 |
+| **Shielded Pie** | A metal pie-tin shield blocks hits from the front; vulnerable from above or from below | 3 | 350 | L3 |
 
 - Each type has a distinct silhouette and colour. Level 2 and 3 variants get costume overlays (sequins in L3). Behaviour stays the same.
 - Defeated pies burst into a **splat** with crumbs and filling particles, plus a small score popup.
@@ -213,7 +210,6 @@ The game is easy and generous:
 - **No-hit level bonus:** +3,000 per level cleared without taking a hit.
 - **Wave clear bonus:** +250 for destroying every enemy in a scripted wave.
 - Heart pickup at full health: +500.
-- Unused bombs at level end: +250 each.
 
 ### 10.2 Results screen
 
@@ -229,7 +225,7 @@ The game is easy and generous:
 
 ## 11. HUD
 
-- Top-left: hearts (5) and stored bombs.
+- Top-left: hearts (5).
 - Top-centre: score.
 - Top-right: pause button (on touch devices), active power-ups with timers.
 - Boss health bar with the boss's name during boss fights.
@@ -263,7 +259,7 @@ The game is easy and generous:
 
 - All music and sound effects are made for the project (synthesized or generated), with no licensing concerns.
 - **Music tracks (looping):** main menu, Level 1 (bouncy, cheerful), Level 2 (cheerful techno/electro), Level 3 (euro-pop, with a key change in the boss fight), boss-fight stingers or variations, victory jingle.
-- **Sound effects:** cotton-candy shot, pie splat (a few variations), Żelka hurt, power-up pickup, bomb, shield pop, boss hit, boss phase change, boss defeat, "12 points!" fanfare, UI click, name-entry confirm.
+- **Sound effects:** cotton-candy shot, pie splat (a few variations), Żelka hurt, power-up pickup, shield pop, boss hit, boss phase change, boss defeat, "12 points!" fanfare, UI click, name-entry confirm.
 - Music and sound effects have independent volume controls. Audio files are also swappable through the manifest.
 
 ## 14. Future work (post-v1)
@@ -285,7 +281,7 @@ The game is easy and generous:
 
 1. Pushing to `main` deploys the game, and it is playable at the repository's GitHub Pages URL.
 2. A player can go from the menu through the intro comic, Level 1, Level 2 and Level 3 (each with its boss) to the victory and results screens, on desktop with a keyboard and on a phone with touch.
-3. All 7 enemy types, 3 bosses (with their phases) and 5 power-ups behave as specified.
+3. All 7 enemy types, 3 bosses (with their phases) and 4 power-ups behave as specified.
 4. Losing all hearts offers an unlimited continue that restarts the level and resets the score as specified.
 5. The top-10 high scores persist across page reloads, and name entry supports Polish characters.
 6. The game starts in Polish, the switch to English changes every player-facing string, and the choice persists.

@@ -142,7 +142,7 @@ export const ENEMY_TYPES: Record<EnemyTypeId, EnemyType> = {
     filling: 0xfff8f0,
     path: { kind: 'straight', speed: 240 },
   },
-  /** Level 3 only: blocks shots from the front; hit it from above, below, or with a bomb. */
+  /** Level 3 only: blocks shots from the front; hit it from above or below. */
   shielded: {
     id: 'shielded',
     texture: 'enemy-shielded',

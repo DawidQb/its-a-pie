@@ -36,8 +36,6 @@ const FIRE_INTERVAL = 1 / 6; // ~6 shots per second (PRD §7.2)
 const SHOT_SPEED = 950;
 const SHOT_RADIUS = 14;
 const ENEMY_BULLET_RADIUS = 13;
-const BOMB_DAMAGE = 4;
-const BOMB_BOSS_DAMAGE = 12;
 const SHIELD_GRACE_MS = 1000;
 const PLAYER_START = { x: 220, y: GAME_HEIGHT / 2 };
 
@@ -154,7 +152,6 @@ export class GameScene extends Phaser.Scene {
       shots: this.shots.countActive(),
       bullets: this.bullets.countActive(),
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) },
-      bombs: this.powerUps.bombs,
       powerUps: this.powerUps.active(),
       pickups: (this.pickups.getMatching('active', true) as Pickup[]).map((p) => p.kind),
       stats: this.run.current,
@@ -190,12 +187,10 @@ export class GameScene extends Phaser.Scene {
     this.stageLights?.update(dt);
     this.player.animate(time, dt);
     this.updateShieldBubble(time);
-    this.touch.update(this.powerUps.bombs);
     this.hud.update(
       {
         score: this.run.score,
         hearts: this.run.hearts,
-        bombs: this.powerUps.bombs,
         powerUps: this.powerUps.active(),
       },
       dt,
@@ -222,7 +217,6 @@ export class GameScene extends Phaser.Scene {
     this.run.tick(delta);
     this.powerUps.tick(delta);
     this.levelTime += dt;
-    if (this.input2.consumeBomb()) this.useBomb(time);
 
     this.fireCooldown -= dt;
     if (this.input2.shoot && this.fireCooldown <= 0) {
@@ -345,9 +339,8 @@ export class GameScene extends Phaser.Scene {
     this.boss = null;
     audio().playMusic(Music.Victory, { fade: 300, loop: false });
     const stats = this.run.current!;
-    const tally = computeTally(stats, this.run.score, this.bossPoints, this.powerUps.bombs);
+    const tally = computeTally(stats, this.run.score, this.bossPoints);
     this.run.addScore(tally.bonusToAdd);
-    this.powerUps.bombs = 0;
     this.run.endLevel();
     this.renderTally(tally);
   }
@@ -364,11 +357,6 @@ export class GameScene extends Phaser.Scene {
       ['tally.boss', `+${fmt(tally.boss)}`],
       ['tally.hits', String(tally.hits)],
       ['tally.noHit', tally.noHitBonus ? `+${fmt(tally.noHitBonus)}` : t('tally.none')],
-      [
-        'tally.bombs',
-        tally.bombBonus ? `+${fmt(tally.bombBonus)}` : t('tally.none'),
-        { n: tally.bombs },
-      ],
       ['tally.total', fmt(tally.levelTotal)],
     ];
     rows.forEach(([key, value, params], i) => {
@@ -550,18 +538,6 @@ export class GameScene extends Phaser.Scene {
       size: 30,
     });
     audio().playSfx(Sfx.Pickup);
-  }
-
-  private useBomb(now: number): void {
-    if (!this.powerUps.useBomb()) return;
-    audio().playSfx(Sfx.Bomb);
-    this.fx.bombBlast(this.player.x, this.player.y);
-    this.clearBullets();
-    for (const e of this.enemies.getMatching('active', true) as Enemy[]) {
-      if (e.x > GAME_WIDTH + e.radius) continue; // not on screen yet
-      if (e.damage(BOMB_DAMAGE, now, 'bomb')) this.destroyEnemy(e);
-    }
-    this.boss?.damage(BOMB_BOSS_DAMAGE, now);
   }
 
   private updateShieldBubble(now: number): void {

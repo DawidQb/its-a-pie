@@ -9,7 +9,7 @@ scripted Playwright sessions. The real-device checks at the end are still to do 
 |---|---|---|---|
 | 1 | Push to `main` deploys; playable on GitHub Pages | ✅ | Every merge ran `build` + `deploy` successfully; https://dawidqb.github.io/its-a-pie/ |
 | 2 | Menu → intro → L1 → L2 → L3 (with bosses) → victory → results, keyboard and touch | ✅ keyboard, ✅ touch (partial) | Full unassisted keyboard run reached Victory → Results (below). Touch: Play, intro, Level 1 with drag and auto-fire, pause, give up and name entry on emulated Android and iPhone; a full touch run was not scripted |
-| 3 | 7 enemy types, 3 bosses (phases), 5 power-ups behave as specified | ✅ | Unit tests (roster, waves, power-ups) + browser tests in PRs #21–#25 (every power-up, every boss phase and attack) |
+| 3 | 7 enemy types, 3 bosses (phases), 4 power-ups (the Sprinkle Bomb was removed later) behave as specified | ✅ | Unit tests (roster, waves, power-ups) + browser tests in PRs #21–#25 (every power-up, every boss phase and attack) |
 | 4 | Unlimited continue restarts the level and resets the score | ✅ | PR #22, #23 tests (score back to level start, continues counted, during the boss too) |
 | 5 | Top 10 persists across reloads; Polish names | ✅ | PR #28 tests; this pass: "Żółć Gęś" typed and saved in Chrome, Firefox, WebKit, Android and iPhone emulation |
 | 6 | Starts in Polish; English switches every string; choice persists | ✅ | Default `pl`; `en.ts` must define every key of `pl.ts` (type-checked); switch persisted after reload in every browser. Not translated on purpose: the title and the made-up country names on the L3 scoreboard |
@@ -24,12 +24,10 @@ scripted Playwright sessions. The real-device checks at the end are still to do 
 - **Performance**: steady **60 fps** (p95 frame 16.8 ms) in the busiest boss phases of all three
   bosses; **57–60 fps** with the CPU throttled 4× (Chrome on an Apple M1, with the test bot also
   running). Shots, bullets, enemies, pickups, splats and popups are pooled with caps; particle
-  emitters are created once. The only per-event allocations are rare: the bomb ring and the
-  telegraph markers.
+  emitters are created once. The only per-event allocations are rare: the telegraph markers.
 - **Load time**: **2.0 s** from navigation to the menu on 20 Mbit/s with 30 ms latency and a
   cold cache (2.97 MB transferred).
-- **Accessibility**: no rapid full-screen flashing (the bomb has one soft 35 % veil that fades;
-  boss hits are a soft tint at most ~5×/s; the L3 stage lights sweep slowly). Enemy bullets all
+- **Accessibility**: no rapid full-screen flashing (boss hits are a soft tint at most ~5×/s; the L3 stage lights sweep slowly). Enemy bullets all
   have dark outlines and bright cores, and backgrounds use soft outlines and mid-tones.
 - **No `localStorage`** (access throws): the game boots, the language switch works, a run can be
   finished and the score shows in the table for the session; after a reload everything is back to

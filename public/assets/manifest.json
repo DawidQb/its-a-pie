@@ -186,11 +186,6 @@
       "width": 64,
       "height": 64
     },
-    "pu-bomb": {
-      "file": "images/powerups/bomb.svg",
-      "width": 64,
-      "height": 64
-    },
     "fx-shield-bubble": {
       "file": "images/fx/shield-bubble.svg",
       "width": 170,
@@ -231,11 +226,6 @@
       "width": 40,
       "height": 36
     },
-    "hud-bomb": {
-      "file": "images/ui/bomb.svg",
-      "width": 36,
-      "height": 36
-    },
     "logo-pie": {
       "file": "images/ui/logo-pie.svg",
       "width": 64,
@@ -245,11 +235,6 @@
       "file": "images/ui/button.svg",
       "width": 320,
       "height": 84
-    },
-    "ui-button-round": {
-      "file": "images/ui/button-round.svg",
-      "width": 120,
-      "height": 120
     },
     "ui-pause": {
       "file": "images/ui/pause.svg",
@@ -395,9 +380,6 @@
     },
     "sfx-pickup": {
       "file": "audio/sfx/pickup.mp3"
-    },
-    "sfx-bomb": {
-      "file": "audio/sfx/bomb.mp3"
     },
     "sfx-shield-pop": {
       "file": "audio/sfx/shield-pop.mp3"

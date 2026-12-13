@@ -101,7 +101,7 @@ export const LEVEL_2: LevelDef = {
       spawns: [
         { type: 'apple', y: 0.5, formation: { kind: 'v', count: 7 } },
         { type: 'pumpkin', y: 0.2, delay: 1.5 },
-        { type: 'pumpkin', y: 0.8, delay: 1.5, drop: 'bomb' },
+        { type: 'pumpkin', y: 0.8, delay: 1.5, drop: 'rush' },
       ],
     },
     {

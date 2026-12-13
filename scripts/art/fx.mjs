@@ -179,17 +179,6 @@ write('pu-heart', 'powerups/heart.svg', 64, 64, () =>
     `<path d="M32 48 Q14 36 16 24 Q20 14 32 22 Q44 14 48 24 Q50 36 32 48 Z" fill="#ff2f5d" ${ink(4)}/>${shine(25, 24, 4, 2.5)}`,
   ),
 );
-write('pu-bomb', 'powerups/bomb.svg', 64, 64, () =>
-  bubble(
-    '#8a5cff',
-    `
-    <circle cx="30" cy="36" r="13" fill="#3b2a6e" ${ink(4)}/>
-    <path d="M38 26 Q44 18 50 18" ${ink(3.5)} fill="none"/>
-    ${star(51, 16, 6, '#ffe14f', `stroke="${INK}" stroke-width="1.5"`)}
-    <circle cx="25" cy="33" r="2.5" fill="#ff4fd8"/><circle cx="33" cy="40" r="2.5" fill="#4fe3ff"/><circle cx="27" cy="42" r="2.2" fill="#ffe14f"/><circle cx="34" cy="31" r="2" fill="#9dff4f"/>`,
-  ),
-);
-
 write('fx-shield-bubble', 'fx/shield-bubble.svg', 170, 150, () => {
   const [d, g] = rgrad([
     [0, '#ffffff', 0],
@@ -258,17 +247,6 @@ write(
   36,
   `<path d="M20 33 Q2 21 4 11 Q8 1 20 9 Q32 1 36 11 Q38 21 20 33 Z" fill="#5a3355" fill-opacity="0.7" ${ink(3.5)}/>`,
 );
-write(
-  'hud-bomb',
-  'ui/bomb.svg',
-  36,
-  36,
-  `
-  <circle cx="16" cy="21" r="12" fill="#3b2a6e" ${ink(3.5)}/>
-  <path d="M24 12 Q28 6 32 6" ${ink(3)} fill="none"/>${star(32, 5, 4.5, '#ffe14f', `stroke="${INK}" stroke-width="1.2"`)}
-  <circle cx="12" cy="18" r="2.2" fill="#ff4fd8"/><circle cx="19" cy="25" r="2.2" fill="#4fe3ff"/><circle cx="13" cy="26" r="2" fill="#ffe14f"/>`,
-);
-
 // Logo pie (the dot of the i) — kept from the logo work.
 write(
   'logo-pie',
