@@ -282,6 +282,47 @@ write(
   }),
 );
 
+write(
+  'boss-apple-open',
+  'bosses/apple-open.svg',
+  320,
+  260,
+  pie(320, 260, {
+    crust: '#e8a54b',
+    filling: '#f6d365',
+    top: '#f0b562',
+    extra:
+      '<path d="M90 70 Q160 10 230 70 L200 110 Q160 80 120 110 Z" fill="#7a3b10" stroke="#3b1033" stroke-width="5"/><circle cx="140" cy="88" r="10" fill="#f6d365" stroke="#3b1033" stroke-width="3"/><circle cx="178" cy="84" r="9" fill="#f6d365" stroke="#3b1033" stroke-width="3"/>',
+  }),
+);
+write(
+  'enemy-apple-chunk',
+  'enemies/apple-chunk.svg',
+  44,
+  40,
+  `
+  <path d="M6 30 Q4 10 20 6 Q38 4 40 22 Q40 36 22 36 Q8 38 6 30 Z" fill="#f6d365" ${stroke(4)}/>
+  <path d="M10 28 Q22 34 36 24" stroke="#d94f2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="17" cy="18" r="3.5" fill="${INK}"/><circle cx="27" cy="17" r="3.5" fill="${INK}"/>
+  <path d="M12 11 L20 14 M32 10 L25 13" ${stroke(3)}/>`,
+);
+write(
+  'bullet-apple-slice',
+  'projectiles/apple-slice.svg',
+  34,
+  24,
+  `
+  <path d="M3 16 Q17 -6 31 16 Q17 24 3 16 Z" fill="#fff3c4" ${stroke(3)}/>
+  <path d="M5 16 Q17 21 29 16" stroke="#d94f2b" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+);
+write(
+  'fx-steam',
+  'fx/steam.svg',
+  40,
+  32,
+  `<path d="M8 24 Q2 14 12 10 Q14 2 24 5 Q34 3 34 13 Q40 20 32 26 Z" fill="#ffffff" stroke="#d8d8e8" stroke-width="3"/>`,
+);
+
 // ---- Power-ups
 const bubble = (inner, color) =>
   `<circle cx="32" cy="32" r="28" fill="${color}" ${stroke(4)}/><circle cx="22" cy="20" r="7" fill="#fff" opacity="0.6"/>${inner}`;

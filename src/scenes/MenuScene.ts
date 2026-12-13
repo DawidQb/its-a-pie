@@ -52,7 +52,7 @@ export class MenuScene extends Phaser.Scene {
     if (this.starting) return;
     this.starting = true;
     audio().playSfx(Sfx.Confirm);
-    this.scene.start(SceneKeys.Game);
+    this.scene.start(SceneKeys.Game, { level: 1 });
   }
 
   private addLanguageFlags(): void {

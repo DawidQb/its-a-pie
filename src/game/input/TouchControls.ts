@@ -6,6 +6,8 @@ import type { InputController, Vec } from './InputController';
 
 const DRAG_AREA = GAME_WIDTH * (2 / 3);
 const DEPTH = 110;
+/** Registry flag so touch mode survives level changes and restarts. */
+const TOUCH_MODE_KEY = 'touchMode';
 
 /**
  * Touch controls (PRD §3.2): drag anywhere on the left ⅔ and Żelka follows the finger's
@@ -20,12 +22,14 @@ export class TouchControls {
   private readonly bombButton: Phaser.GameObjects.Container;
   private readonly bombCount: Phaser.GameObjects.Text;
   private readonly pauseButton: Phaser.GameObjects.Image;
+  private readonly registry: Phaser.Data.DataManager;
 
   constructor(
     scene: Phaser.Scene,
     private readonly input: InputController,
     private readonly playerPos: () => Vec,
   ) {
+    this.registry = scene.registry;
     const bg = scene.add.image(0, 0, 'ui-button-round');
     const icon = scene.add.image(-4, 4, Img.HudBomb).setScale(1.6);
     this.bombCount = scene.add
@@ -60,12 +64,14 @@ export class TouchControls {
     });
     scene.events.on(Phaser.Scenes.Events.PAUSE, () => this.endDrag());
 
-    if (scene.sys.game.device.input.touch && navigator.maxTouchPoints > 0) this.enable();
+    const touchDevice = scene.sys.game.device.input.touch && navigator.maxTouchPoints > 0;
+    if (touchDevice || scene.registry.get(TOUCH_MODE_KEY)) this.enable();
   }
 
   enable(): void {
     if (this.enabled) return;
     this.enabled = true;
+    this.registry.set(TOUCH_MODE_KEY, true);
     this.input.autoFire = true;
     this.bombButton.setVisible(true);
     this.pauseButton.setVisible(true);
