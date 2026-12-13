@@ -66,3 +66,6 @@ export const Music = {
 /** Parallax layer keys per level, back to front. */
 export const levelBackground = (level: 1 | 2 | 3): string[] =>
   ['sky', 'far', 'mid', 'near'].map((layer) => `bg-l${level}-${layer}`);
+
+/** The four intro comic panels, in order (PRD §5.1). */
+export const COMIC_PANELS = ['comic-1', 'comic-2', 'comic-3', 'comic-4'] as const;

@@ -10,7 +10,16 @@ export const pl = {
   'menu.watchIntro': 'Obejrzyj intro',
   'menu.highScores': 'Najlepsze wyniki',
   'menu.settings': 'Ustawienia',
-  'menu.pressToPlay': 'Naciśnij spację lub dotknij, aby grać',
+  'menu.back': 'Wróć',
+  'settings.title': 'Ustawienia',
+  'highScores.title': 'Najlepsze wyniki',
+  'highScores.empty': 'Jeszcze nikt nie zagrał. Zdobądź pierwsze miejsce!',
+  'intro.1': 'Cukrowe Królestwo było spokojne i kolorowe.',
+  'intro.2': 'Aż nagle burza latających placków zasłoniła niebo i porwała cały cukier!',
+  'intro.3': 'Żelka chwyciła swoją watę cukrową. Dość tego!',
+  'intro.4': '„To placek!” — i Żelka wystartowała do walki!',
+  'intro.next': 'Dotknij lub naciśnij spację — dalej',
+  'intro.skip': 'Pomiń intro',
   'settings.music': 'Muzyka',
   'settings.sfx': 'Efekty dźwiękowe',
   'settings.language': 'Język',
@@ -55,7 +64,6 @@ export const pl = {
   'level.1': 'Wieś',
   'level.2': 'Berlin',
   'level.3': 'Finał konkursu piosenki',
-  'debug.fontSample': 'Zażółć gęślą jaźń — ĄĆĘŁŃÓŚŹŻ',
 } as const;
 
 export type StringKey = keyof typeof pl;
