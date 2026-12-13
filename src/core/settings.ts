@@ -16,7 +16,7 @@ export interface SettingsData {
 
 export const DEFAULT_SETTINGS: Readonly<SettingsData> = {
   language: 'pl',
-  musicVolume: 0.7,
+  musicVolume: 0.6,
   musicOn: true,
   sfxVolume: 0.8,
   sfxOn: true,

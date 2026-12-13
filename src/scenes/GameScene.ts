@@ -10,6 +10,10 @@ import { Effects } from '../game/fx/Effects';
 import { telegraph } from '../game/fx/telegraph';
 import { Hud } from '../game/Hud';
 import { InputController } from '../game/input/InputController';
+import { TouchControls } from '../game/input/TouchControls';
+import { PORTRAIT_QUERY } from '../ui/rotateOverlay';
+import { Button, keyboardMenu } from '../ui/widgets';
+import type { PauseData } from './PauseScene';
 import { TEST_LEVEL } from '../game/levels/testLevel';
 import type { LevelDef } from '../game/levels/types';
 import { Parallax } from '../game/Parallax';
@@ -37,6 +41,7 @@ export class GameScene extends Phaser.Scene {
   private level!: LevelDef;
   private run!: RunState;
   private input2!: InputController;
+  private touch!: TouchControls;
   private player!: Player;
   private parallax!: Parallax;
   private fx!: Effects;
@@ -79,6 +84,11 @@ export class GameScene extends Phaser.Scene {
     this.fx = new Effects(this);
     this.hud = new Hud(this);
     this.input2 = new InputController(this);
+    this.touch = new TouchControls(this, this.input2, () => ({
+      x: this.player.x,
+      y: this.player.y,
+    }));
+    this.setupAutoPause();
 
     this.events.on(Phaser.Scenes.Events.RESUME, () => this.input2.clear());
     audio().playMusic(this.level.music);
@@ -101,6 +111,7 @@ export class GameScene extends Phaser.Scene {
       powerUps: this.powerUps.active(),
       pickups: (this.pickups.getMatching('active', true) as Pickup[]).map((p) => p.kind),
       stats: this.run.current,
+      touch: this.touch.enabled,
     };
   }
 
@@ -114,6 +125,7 @@ export class GameScene extends Phaser.Scene {
     this.parallax.update(dt, this.mode === 'dead' ? 0.3 : 1);
     this.player.animate(time, dt);
     this.updateShieldBubble(time);
+    this.touch.update(this.powerUps.bombs);
     this.hud.update(
       {
         score: this.run.score,
@@ -124,11 +136,7 @@ export class GameScene extends Phaser.Scene {
       dt,
     );
 
-    if (this.input2.consumePause() && this.mode === 'playing') {
-      this.scene.launch(SceneKeys.Pause);
-      this.scene.pause();
-      return;
-    }
+    if (this.input2.consumePause() && this.openPause()) return;
     if (this.mode !== 'playing') {
       this.stepProjectiles(dt);
       return;
@@ -139,7 +147,9 @@ export class GameScene extends Phaser.Scene {
     this.levelTime += dt;
     if (this.input2.consumeBomb()) this.useBomb(time);
 
-    this.player.move(this.input2.move, dt);
+    const target = this.input2.target;
+    if (target) this.player.moveToward(target, dt);
+    else this.player.move(this.input2.move, dt);
     this.fireCooldown -= dt;
     if (this.input2.shoot && this.fireCooldown <= 0) {
       this.fireCooldown = this.powerUps.fireInterval(FIRE_INTERVAL);
@@ -152,6 +162,41 @@ export class GameScene extends Phaser.Scene {
     this.stepPickups(dt);
     this.collide(time);
     this.checkScriptEnd();
+  }
+
+  // ---- Pause
+
+  /** Opens the pause menu. Returns false when pausing isn't possible right now. */
+  private openPause(): boolean {
+    if (this.mode !== 'playing' || !this.scene.isActive()) return false;
+    const data: PauseData = {
+      onResume: () => this.scene.resume(),
+      onGiveUp: () => this.giveUp(),
+    };
+    this.scene.launch(SceneKeys.Pause, data);
+    this.scene.pause();
+    return true;
+  }
+
+  /** Pauses when the tab loses focus or visibility, or a phone is turned upright. */
+  private setupAutoPause(): void {
+    const auto = () => this.openPause();
+    const portrait = window.matchMedia(PORTRAIT_QUERY);
+    const onOrientation = () => portrait.matches && auto();
+    this.game.events.on(Phaser.Core.Events.BLUR, auto);
+    this.game.events.on(Phaser.Core.Events.HIDDEN, auto);
+    portrait.addEventListener('change', onOrientation);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.game.events.off(Phaser.Core.Events.BLUR, auto);
+      this.game.events.off(Phaser.Core.Events.HIDDEN, auto);
+      portrait.removeEventListener('change', onOrientation);
+    });
+  }
+
+  /** Ends the run from the pause menu. The results screen arrives with ticket #11. */
+  giveUp(): void {
+    this.scene.stop(SceneKeys.Pause);
+    this.scene.start(SceneKeys.Menu);
   }
 
   // ---- Script
@@ -417,48 +462,58 @@ export class GameScene extends Phaser.Scene {
     if (dead) this.gameOver();
   }
 
+  /** "Try again!": free, unlimited continue (PRD §7.1). */
   private gameOver(): void {
     this.mode = 'dead';
     this.fx.splat(this.player.x, this.player.y, 0xff2f9a, 0xffd1ea, 1.4);
     this.player.setVisible(false);
-    const title = i18nText(
-      this,
-      GAME_WIDTH / 2,
-      GAME_HEIGHT / 2 - 30,
-      'game.gameOver',
-      TextStyles.title,
-    )
-      .setOrigin(0.5)
-      .setDepth(95);
-    const hint = i18nText(
-      this,
-      GAME_WIDTH / 2,
-      GAME_HEIGHT / 2 + 50,
-      'game.pressToRestart',
-      TextStyles.body,
-    )
-      .setOrigin(0.5)
-      .setDepth(95);
-    this.overlay = [title, hint];
-    // Minimal continue; the full "Try again!" flow comes in ticket #6.
-    this.time.delayedCall(600, () => {
-      const cont = () => this.continueLevel();
-      this.input.keyboard?.once('keydown-SPACE', cont);
-      this.input.once('pointerdown', () => {
-        this.input.keyboard?.off('keydown-SPACE', cont);
-        cont();
-      });
+    this.shieldBubble.setVisible(false);
+    this.touch.setVisible(false);
+    this.input2.setTouchTarget(null);
+    const cx = GAME_WIDTH / 2;
+    const dim = this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, 0x2a0f2e, 0.55).setOrigin(0);
+    const title = i18nText(this, cx, 230, 'game.gameOver', TextStyles.title).setOrigin(0.5);
+    const info = i18nText(this, cx, 310, 'continue.info', {
+      ...TextStyles.body,
+      fontSize: '26px',
+    }).setOrigin(0.5);
+    const again = new Button(this, cx, 420, 'continue.button', () => this.continueLevel(), {
+      width: 380,
+    });
+    const quit = new Button(this, cx, 520, 'pause.giveUp', () => this.giveUp(), {
+      width: 300,
+      fontSize: 28,
+    });
+    this.overlay = [dim, title, info, again, quit];
+    this.overlay.forEach((o) => (o as unknown as Phaser.GameObjects.Components.Depth).setDepth(95));
+    [again, quit].forEach((b) => b.setAlpha(0).disableInteractive());
+    // A short delay so a held Space or a stray tap doesn't skip the screen.
+    this.time.delayedCall(700, () => {
+      if (this.mode !== 'dead') return;
+      [again, quit].forEach((b) => b.setAlpha(1).setInteractive({ useHandCursor: true }));
+      this.disposeMenu = keyboardMenu(this, [again, quit]);
+    });
+    this.tweens.add({
+      targets: title,
+      scale: { from: 0.4, to: 1 },
+      duration: 400,
+      ease: 'Back.Out',
     });
   }
 
+  private disposeMenu: (() => void) | null = null;
+
   private continueLevel(): void {
     if (this.mode !== 'dead') return;
+    this.disposeMenu?.();
+    this.disposeMenu = null;
     this.overlay.forEach((o) => o.destroy());
     this.overlay = [];
     this.clearField();
     this.run.continueLevel();
     this.powerUps.clear();
     this.player.reset(PLAYER_START.x, PLAYER_START.y);
+    this.touch.setVisible(true);
     this.mode = 'playing';
     this.startScript();
   }
