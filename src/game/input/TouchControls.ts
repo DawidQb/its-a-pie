@@ -7,7 +7,7 @@ import type { InputController, Vec } from './InputController';
 const DRAG_AREA = GAME_WIDTH * (2 / 3);
 const DEPTH = 110;
 /** Registry flag so touch mode survives level changes and restarts. */
-const TOUCH_MODE_KEY = 'touchMode';
+export const TOUCH_MODE_KEY = 'touchMode';
 
 /**
  * Touch controls (PRD §3.2): drag anywhere on the left ⅔ and Żelka follows the finger's
