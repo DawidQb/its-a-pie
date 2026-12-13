@@ -17,6 +17,7 @@ import { ResultsScene } from './scenes/ResultsScene';
 import { i18n } from './core/services';
 import { initRotateOverlay } from './ui/rotateOverlay';
 import { TOUCH_MODE_KEY } from './game/input/TouchControls';
+import { setupMobileAudio } from './audio/mobileAudio';
 
 document.documentElement.lang = i18n.language;
 initRotateOverlay();
@@ -48,6 +49,7 @@ const game = new Phaser.Game({
   // DOM elements for the name entry field (a real <input>, so any keyboard can type Polish).
   dom: { createContainer: true },
 });
+setupMobileAudio(game);
 
 // Any touch (even tapping Play in the menu) switches the game to touch controls, so phones that
 // under-report touch support still get them from the first level on.
