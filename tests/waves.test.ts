@@ -124,6 +124,17 @@ describe('schedule', () => {
     );
   });
 
+  it('Meringue and Shielded match the PRD table', () => {
+    const t = ENEMY_TYPES;
+    expect([t.meringue.hp, t.meringue.points, t.meringue.splitInto]).toEqual([
+      3,
+      200,
+      { type: 'meringueSmall', count: 2 },
+    ]);
+    expect([t.meringueSmall.hp, t.meringueSmall.points]).toEqual([1, 100]);
+    expect([t.shielded.hp, t.shielded.points, t.shielded.shield]).toEqual([3, 350, true]);
+  });
+
   it('roster matches the PRD table', () => {
     const t = ENEMY_TYPES;
     expect([t.apple.hp, t.blueberry.hp, t.pumpkin.hp, t.cream.hp, t.tart.hp]).toEqual([

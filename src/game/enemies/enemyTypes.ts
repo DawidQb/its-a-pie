@@ -1,7 +1,16 @@
 import { Img } from '../../assets/keys';
 import type { FormationDef, PathDef } from '../waves/types';
 
-export type EnemyTypeId = 'apple' | 'blueberry' | 'pumpkin' | 'cream' | 'tart' | 'appleChunk';
+export type EnemyTypeId =
+  | 'apple'
+  | 'blueberry'
+  | 'pumpkin'
+  | 'cream'
+  | 'tart'
+  | 'appleChunk'
+  | 'meringue'
+  | 'meringueSmall'
+  | 'shielded';
 
 export interface AttackDef {
   /** Seconds between attacks. */
@@ -32,6 +41,10 @@ export interface EnemyType {
   /** Bonus for destroying a whole spawn group (Mini Tarts). */
   swarmBonus?: number;
   attack?: AttackDef;
+  /** When destroyed, splits into smaller pies (Meringue Pie). */
+  splitInto?: { type: EnemyTypeId; count: number };
+  /** A pie-tin shield blocks shots from the front (Shielded Pie). */
+  shield?: boolean;
 }
 
 /** The basic roster (PRD §9). */
@@ -106,5 +119,39 @@ export const ENEMY_TYPES: Record<EnemyTypeId, EnemyType> = {
     crust: 0xf6d365,
     filling: 0xd94f2b,
     path: { kind: 'straight', speed: 280 },
+  },
+  /** Level 3 only: splits into 2 small meringues when destroyed. */
+  meringue: {
+    id: 'meringue',
+    texture: 'enemy-meringue',
+    hp: 3,
+    points: 200,
+    radius: 38,
+    crust: 0xe3a857,
+    filling: 0xfff8f0,
+    path: { kind: 'sine', speed: 170, amp: 60, period: 2.8 },
+    splitInto: { type: 'meringueSmall', count: 2 },
+  },
+  meringueSmall: {
+    id: 'meringueSmall',
+    texture: 'enemy-meringue-small',
+    hp: 1,
+    points: 100,
+    radius: 22,
+    crust: 0xe3a857,
+    filling: 0xfff8f0,
+    path: { kind: 'straight', speed: 240 },
+  },
+  /** Level 3 only: blocks shots from the front; hit it from above, below, or with a bomb. */
+  shielded: {
+    id: 'shielded',
+    texture: 'enemy-shielded',
+    hp: 3,
+    points: 350,
+    radius: 38,
+    crust: 0xd99a50,
+    filling: 0x9b2d5a,
+    path: { kind: 'sine', speed: 140, amp: 120, period: 3.4 },
+    shield: true,
   },
 };

@@ -21,4 +21,6 @@ export interface LevelDef {
   boss: BossId;
   /** Costume every pie wears in this level (PRD §9). */
   costume?: CostumeDef;
+  /** Song-contest extras (L3): background scoreboard, stage lights, "12 points!" wave clears. */
+  songContest?: boolean;
 }

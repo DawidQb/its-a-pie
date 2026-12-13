@@ -45,6 +45,8 @@ export interface BossContext {
   ): void;
   clearBullets(): void;
   sfx(key: string, volume?: number): void;
+  /** Switches music, keeping the playback position (e.g. a key-change stem). */
+  playMusic(key: string): void;
   /** Phase banner, e.g. "Key change!". */
   announce(text: StringKey): void;
   /** Wind and similar effects on Żelka (px/s added to her movement). */
