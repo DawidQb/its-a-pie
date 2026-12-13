@@ -3,6 +3,7 @@ import { Img, Music, Sfx } from '../assets/keys';
 import { GAME_HEIGHT, GAME_WIDTH, SceneKeys } from '../config';
 import { audio, i18n, settings, t } from '../core/services';
 import type { Language } from '../core/settings';
+import { createLogo } from '../ui/logo';
 import { TextStyles, i18nText } from '../ui/text';
 
 /**
@@ -16,7 +17,7 @@ export class MenuScene extends Phaser.Scene {
 
   create(): void {
     this.starting = false;
-    this.add.image(GAME_WIDTH / 2, 170, Img.Logo);
+    createLogo(this, GAME_WIDTH / 2, 170).setScale(0.82);
 
     const play = this.add
       .image(GAME_WIDTH / 2, 360, 'ui-button')

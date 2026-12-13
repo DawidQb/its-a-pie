@@ -253,8 +253,13 @@
     },
     "logo": {
       "file": "images/ui/logo.svg",
-      "width": 640,
-      "height": 220
+      "width": 840,
+      "height": 340
+    },
+    "logo-pie": {
+      "file": "images/ui/logo-pie.svg",
+      "width": 64,
+      "height": 64
     },
     "ui-button-round": {
       "file": "images/ui/button-round.svg",

@@ -540,14 +540,90 @@ write(
   48,
   `<rect x="3" y="3" width="66" height="42" rx="8" fill="#012169" ${stroke(3)}/><path d="M6 6 L66 42 M66 6 L6 42" stroke="#fff" stroke-width="8"/><path d="M6 6 L66 42 M66 6 L6 42" stroke="#c8102e" stroke-width="3"/><path d="M36 4 V44 M4 24 H68" stroke="#fff" stroke-width="12"/><path d="M36 4 V44 M4 24 H68" stroke="#c8102e" stroke-width="7"/><rect x="3" y="3" width="66" height="42" rx="8" fill="none" ${stroke(3)}/>`,
 );
+// Logo backdrop: a cotton-candy cloud on a paper stick. The lettering is drawn in the menu with
+// the game font, and the dot of its "i" is the little pie below.
+{
+  // Deterministic pseudo-random puffs around an ellipse, so the edge is fluffy but stable.
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const colors = ['#ffb8dd', '#bfe0ff', '#dccbff', '#ffd3ec'];
+  const puffs = [];
+  for (let i = 0; i < 34; i++) {
+    const a = (i / 34) * Math.PI * 2;
+    puffs.push([420 + Math.cos(a) * 320, 165 + Math.sin(a) * 92, 38 + rand() * 18]);
+  }
+  const core = [];
+  for (let i = 0; i < 22; i++) {
+    core.push([130 + rand() * 580, 95 + rand() * 140, 50 + rand() * 30]);
+  }
+  const all = [...puffs, ...core];
+  const circle = ([x, y, r], extra = 0, attrs = '') =>
+    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + extra).toFixed(1)}" ${attrs}/>`;
+  // Big soft colour blobs, blurred together inside the cloud's silhouette.
+  const blobs = [];
+  for (let i = 0; i < 16; i++) {
+    blobs.push(
+      circle(
+        [110 + rand() * 620, 70 + rand() * 190, 60 + rand() * 40],
+        0,
+        `fill="${colors[i % 4]}"`,
+      ),
+    );
+  }
+  // Faint wispy strands, like spun sugar.
+  const wisps = [];
+  for (let i = 0; i < 18; i++) {
+    const x = 140 + rand() * 560;
+    const y = 80 + rand() * 170;
+    const w = 30 + rand() * 50;
+    wisps.push(
+      `<path d="M${x.toFixed(0)} ${y.toFixed(0)} q${(w / 2).toFixed(0)} -14 ${w.toFixed(0)} 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>`,
+    );
+  }
+  const sparkle = ([x, y]) =>
+    `<path d="M${x} ${y - 13} Q${x + 2} ${y - 2} ${x + 13} ${y} Q${x + 2} ${y + 2} ${x} ${y + 13} Q${x - 2} ${y + 2} ${x - 13} ${y} Q${x - 2} ${y - 2} ${x} ${y - 13} Z" fill="#fffbd1" stroke="#fff" stroke-width="2"/>`;
+  write(
+    'logo',
+    'ui/logo.svg',
+    840,
+    340,
+    `
+  <defs>
+    <clipPath id="fluff">${all.map((c) => circle(c)).join('')}</clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <path d="M410 250 L430 250 L425 336 L415 336 Z" fill="#f5f0e1" ${stroke(4)}/>
+  <path d="M417 270 L423 270 M416 300 L424 300" stroke="#ff8fc8" stroke-width="4"/>
+  ${all.map((c) => circle(c, 6, `fill="${INK}"`)).join('')}
+  <g clip-path="url(#fluff)">
+    <rect x="0" y="0" width="840" height="340" fill="#ffc9e6"/>
+    <g filter="url(#soft)">${blobs.join('')}</g>
+    ${all.map(([x, y, r]) => `<circle cx="${(x - r * 0.3).toFixed(1)}" cy="${(y - r * 0.45).toFixed(1)}" r="${(r * 0.3).toFixed(1)}" fill="#fff" opacity="0.35"/>`).join('')}
+    ${wisps.join('')}
+  </g>
+  ${[
+    [150, 34],
+    [700, 44],
+    [806, 230],
+    [36, 214],
+    [560, 16],
+  ]
+    .map(sparkle)
+    .join('')}`,
+  );
+}
 write(
-  'logo',
-  'ui/logo.svg',
-  640,
-  220,
+  'logo-pie',
+  'ui/logo-pie.svg',
+  64,
+  64,
   `
-  <path d="M20 150 Q320 -40 620 150 Q320 240 20 150 Z" fill="#ffd1ea" ${stroke(6)}/>
-  <text x="320" y="150" text-anchor="middle" font-family="Arial Rounded MT Bold, Verdana, sans-serif" font-weight="900" font-size="104" fill="#ff2f9a" stroke="${INK}" stroke-width="8" paint-order="stroke">It's a Pie!</text>`,
+  <path d="M8 34 L14 54 L50 54 L56 34 Z" fill="#e8a54b" ${stroke(4)}/>
+  <path d="M18 38 L20 52 M32 38 L32 52 M46 38 L44 52" stroke="${INK}" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M5 35 Q32 4 59 35 Q32 44 5 35 Z" fill="#f4bf6a" ${stroke(4)}/>
+  <path d="M20 26 L26 33 M32 22 L32 31 M44 26 L38 33" stroke="${INK}" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="22" cy="24" rx="6" ry="3" fill="#fff" opacity="0.6" transform="rotate(-25 22 24)"/>
+  <path d="M26 12 Q22 6 26 1 M38 12 Q34 6 38 1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>`,
 );
 write(
   'ui-button-round',
