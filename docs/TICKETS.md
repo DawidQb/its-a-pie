@@ -38,7 +38,7 @@ Settle these in the ticket where they come up.
 |---|---|---|
 | Name entry on mobile: DOM input or in-game keyboard? | Hidden DOM `<input>`: native keyboard and Polish letters for free | #11 |
 | Żelka's animation: frames or a rig of SVG parts? | **Decided (#3):** rig of SVG parts (cape, hair, body) animated in code, plus a separate victory pose | #3, #12 |
-| L3 key change: pitch shift or separate track? | Separate pre-shifted track or stem (changing playback rate also speeds up the tempo) | #13 |
+| L3 key change: pitch shift or separate track? | **Decided (#13):** separate track a whole tone up, same length and tempo, switched at the same position | #13 |
 | Does an enemy leaving the screen break the wave-clear bonus? | **Decided (#4):** yes | #4 |
 | Does play time include pauses and time before a continue? | **Decided (#4):** active play only | #4 |
-| How are art and audio produced (procedural, AI tools, hand-made SVG)? | **Decided (#12):** art is SVG drawn in code (`scripts/art/`, `node scripts/gen-art.mjs`); any file can still be swapped by hand. Audio: see #13 | #12, #13 |
+| How are art and audio produced (procedural, AI tools, hand-made SVG)? | **Decided (#12):** art is SVG drawn in code (`scripts/art/`, `node scripts/gen-art.mjs`); any file can still be swapped by hand. Audio is synthesized in code too (`scripts/audio/`, `node scripts/gen-audio.mjs`, needs ffmpeg) | #12, #13 |
