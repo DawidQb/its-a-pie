@@ -8,3 +8,5 @@ export const SceneKeys = {
   Menu: 'Menu',
   Game: 'Game',
 } as const;
+
+export const BUILD_ID = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev';
