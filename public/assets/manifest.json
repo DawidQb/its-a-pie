@@ -111,6 +111,26 @@
       "width": 320,
       "height": 300
     },
+    "boss-apple-open": {
+      "file": "images/bosses/apple-open.svg",
+      "width": 320,
+      "height": 260
+    },
+    "enemy-apple-chunk": {
+      "file": "images/enemies/apple-chunk.svg",
+      "width": 44,
+      "height": 40
+    },
+    "bullet-apple-slice": {
+      "file": "images/projectiles/apple-slice.svg",
+      "width": 34,
+      "height": 24
+    },
+    "fx-steam": {
+      "file": "images/fx/steam.svg",
+      "width": 40,
+      "height": 32
+    },
     "pu-triple": {
       "file": "images/powerups/triple.svg",
       "width": 64,

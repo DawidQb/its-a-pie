@@ -218,8 +218,11 @@ export function keyboardMenu(scene: Phaser.Scene, items: Focusable[], start = 0)
     focus(index + d);
   };
   const adjust = (d: -1 | 1) => () => items[index].adjust?.(d);
-  const activate = () => items[index].activate();
-  const bindings: [string, () => void][] = [
+  // Ignore auto-repeat: a key held from gameplay must not click a button that just appeared.
+  const activate = (e?: KeyboardEvent) => {
+    if (!e?.repeat) items[index].activate();
+  };
+  const bindings: [string, (e?: KeyboardEvent) => void][] = [
     ['keydown-UP', move(-1)],
     ['keydown-W', move(-1)],
     ['keydown-DOWN', move(1)],

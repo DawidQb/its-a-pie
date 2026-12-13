@@ -1,7 +1,7 @@
 import { Img } from '../../assets/keys';
 import type { FormationDef, PathDef } from '../waves/types';
 
-export type EnemyTypeId = 'apple' | 'blueberry' | 'pumpkin' | 'cream' | 'tart';
+export type EnemyTypeId = 'apple' | 'blueberry' | 'pumpkin' | 'cream' | 'tart' | 'appleChunk';
 
 export interface AttackDef {
   /** Seconds between attacks. */
@@ -95,5 +95,16 @@ export const ENEMY_TYPES: Record<EnemyTypeId, EnemyType> = {
     path: { kind: 'straight', speed: 260 },
     formation: { kind: 'cluster', count: 6, spread: 34 },
     swarmBonus: 500,
+  },
+  /** Minion released by the Giant Apple Pie. */
+  appleChunk: {
+    id: 'appleChunk',
+    texture: 'enemy-apple-chunk',
+    hp: 1,
+    points: 50,
+    radius: 18,
+    crust: 0xf6d365,
+    filling: 0xd94f2b,
+    path: { kind: 'straight', speed: 280 },
   },
 };

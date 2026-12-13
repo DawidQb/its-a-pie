@@ -7,11 +7,15 @@ export interface ParallaxLayerDef {
   speed: number;
 }
 
+export type BossId = 'apple' | 'currywurst' | 'diva';
+
 export interface LevelDef {
   number: number;
-  /** i18n key of the title card. */
-  title: StringKey;
+  /** i18n key of the level name (title card: "Level N — name"). */
+  name: StringKey;
   music: string;
+  bossMusic: string;
   background: ParallaxLayerDef[];
   waves: WaveDef[];
+  boss: BossId;
 }

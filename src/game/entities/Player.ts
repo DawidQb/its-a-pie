@@ -77,6 +77,12 @@ export class Player extends Phaser.GameObjects.Container {
     this.velocityY = dist > 2 ? Phaser.Math.Clamp(dy / 40, -1, 1) : 0;
   }
 
+  /** Pushes her by an offset (e.g. wind), staying in bounds. */
+  nudge(dx: number, dy: number): void {
+    this.x = Phaser.Math.Clamp(this.x + dx, BOUNDS.left, BOUNDS.right);
+    this.y = Phaser.Math.Clamp(this.y + dy, BOUNDS.top, BOUNDS.bottom);
+  }
+
   /** Kicks the body back a little when shooting. */
   kick(): void {
     this.recoil = 1;

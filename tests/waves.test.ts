@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMY_TYPES } from '../src/game/enemies/enemyTypes';
-import { TEST_LEVEL } from '../src/game/levels/testLevel';
+import { LEVEL_1 } from '../src/game/levels/level1';
 import { formationMembers } from '../src/game/waves/formations';
 import { isHovering, pathPosition } from '../src/game/waves/paths';
 import { SPAWN_X, buildSchedule } from '../src/game/waves/schedule';
@@ -98,12 +98,13 @@ describe('WaveTracker', () => {
 describe('schedule', () => {
   it('expands the test level into sorted spawns with registered groups', () => {
     const tracker = new WaveTracker();
-    const s = buildSchedule(TEST_LEVEL.waves, tracker);
+    const s = buildSchedule(LEVEL_1.waves, tracker);
     expect(s.length).toBeGreaterThan(20);
     for (let i = 1; i < s.length; i++) expect(s[i].time).toBeGreaterThanOrEqual(s[i - 1].time);
     expect(s.every((x) => x.x >= SPAWN_X)).toBe(true);
-    // Every wave plus the tart swarms are pending.
-    expect(tracker.pending).toBe(TEST_LEVEL.waves.length + 2);
+    // Every wave plus every tart swarm is pending.
+    const swarms = LEVEL_1.waves.flatMap((w) => w.spawns).filter((sp) => sp.type === 'tart').length;
+    expect(tracker.pending).toBe(LEVEL_1.waves.length + swarms);
   });
 
   it('gives Mini Tarts a swarm of 5–8 with a +500 bonus', () => {
