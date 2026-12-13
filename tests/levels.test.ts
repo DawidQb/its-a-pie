@@ -37,3 +37,14 @@ describe('level 1', () => {
     expect([...first.keys()]).toEqual(['apple', 'blueberry', 'pumpkin', 'cream', 'tart']);
   });
 });
+
+describe('difficulty curve', () => {
+  it('each level has more enemies than the one before (PRD §7.4)', () => {
+    const counts = LEVELS.map((l) => buildSchedule(l.waves, new WaveTracker()).length);
+    for (let i = 1; i < counts.length; i++) expect(counts[i]).toBeGreaterThan(counts[i - 1]);
+  });
+
+  it('Berlin pies wear a costume', () => {
+    expect(LEVELS[1].costume?.texture).toBe('costume-berlin');
+  });
+});

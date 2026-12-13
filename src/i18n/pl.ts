@@ -35,6 +35,8 @@ export const pl = {
   'continue.info': 'Poziom zacznie się od nowa, z pełnymi serduszkami',
   'rotate.text': 'Obróć urządzenie poziomo, żeby grać!',
   'boss.apple': 'Wielka Szarlotka',
+  'boss.currywurst': 'Currywurstowy Placek',
+  'boss.mitPommes': 'Mit Pommes!',
   'boss.warning': 'Uwaga! Nadciąga boss!',
   'tally.title': 'Poziom ukończony!',
   'tally.pies': 'Ciasta',

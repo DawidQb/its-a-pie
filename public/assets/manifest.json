@@ -131,6 +131,26 @@
       "width": 40,
       "height": 32
     },
+    "boss-currywurst-pommes": {
+      "file": "images/bosses/currywurst-pommes.svg",
+      "width": 320,
+      "height": 260
+    },
+    "bullet-curry": {
+      "file": "images/projectiles/curry.svg",
+      "width": 30,
+      "height": 30
+    },
+    "bullet-sausage": {
+      "file": "images/projectiles/sausage.svg",
+      "width": 34,
+      "height": 34
+    },
+    "bullet-fry": {
+      "file": "images/projectiles/fry.svg",
+      "width": 40,
+      "height": 14
+    },
     "pu-triple": {
       "file": "images/powerups/triple.svg",
       "width": 64,
