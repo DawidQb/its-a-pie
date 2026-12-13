@@ -10,8 +10,10 @@ import { MenuScene } from './scenes/MenuScene';
 import { GameScene } from './scenes/GameScene';
 import { PauseScene } from './scenes/PauseScene';
 import { i18n } from './core/services';
+import { initRotateOverlay } from './ui/rotateOverlay';
 
 document.documentElement.lang = i18n.language;
+initRotateOverlay();
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

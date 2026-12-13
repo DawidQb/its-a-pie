@@ -8,12 +8,12 @@ export interface Vec {
 
 /**
  * Turns devices into game actions: move, shoot, bomb, pause. Keyboard now; touch controls
- * (ticket #6) plug in through `setTouchMove` and `autoFire`.
+ * plug in through `setTouchTarget`, `queueBomb`, `queuePause` and `autoFire`.
  */
 export class InputController {
   /** Shoot all the time (touch devices). */
   autoFire = false;
-  private touchMove: Vec | null = null;
+  private touchTarget: Vec | null = null;
   private bombQueued = false;
   private pauseQueued = false;
   constructor(scene: Phaser.Scene) {
@@ -35,9 +35,13 @@ export class InputController {
     });
   }
 
+  /** Where a touch drag wants Żelka to be, or null when not dragging. */
+  get target(): Vec | null {
+    return this.touchTarget;
+  }
+
   /** Movement direction, length at most 1 (diagonals are normalised). */
   get move(): Vec {
-    if (this.touchMove) return this.touchMove;
     const x = (isHeld('ArrowRight', 'KeyD') ? 1 : 0) - (isHeld('ArrowLeft', 'KeyA') ? 1 : 0);
     const y = (isHeld('ArrowDown', 'KeyS') ? 1 : 0) - (isHeld('ArrowUp', 'KeyW') ? 1 : 0);
     const len = Math.hypot(x, y);
@@ -48,8 +52,16 @@ export class InputController {
     return this.autoFire || isHeld('Space');
   }
 
-  setTouchMove(v: Vec | null): void {
-    this.touchMove = v;
+  setTouchTarget(v: Vec | null): void {
+    this.touchTarget = v;
+  }
+
+  queueBomb(): void {
+    this.bombQueued = true;
+  }
+
+  queuePause(): void {
+    this.pauseQueued = true;
   }
 
   /** True once per bomb press. */

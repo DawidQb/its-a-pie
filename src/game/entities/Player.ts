@@ -4,6 +4,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../../config';
 import type { Vec } from '../input/InputController';
 
 const SPEED = 430;
+const TOUCH_SPEED = 1400;
 const BOUNDS = { left: 70, right: GAME_WIDTH - 90, top: 90, bottom: GAME_HEIGHT - 80 };
 export const INVINCIBLE_MS = 1500;
 
@@ -59,6 +60,21 @@ export class Player extends Phaser.GameObjects.Container {
     this.x = Phaser.Math.Clamp(this.x + dir.x * SPEED * dt, BOUNDS.left, BOUNDS.right);
     this.y = Phaser.Math.Clamp(this.y + dir.y * SPEED * dt, BOUNDS.top, BOUNDS.bottom);
     this.velocityY = dir.y;
+  }
+
+  /** Moves towards a point (touch drag), at a capped speed so she never teleports. */
+  moveToward(target: Vec, dt: number): void {
+    const tx = Phaser.Math.Clamp(target.x, BOUNDS.left, BOUNDS.right);
+    const ty = Phaser.Math.Clamp(target.y, BOUNDS.top, BOUNDS.bottom);
+    const dx = tx - this.x;
+    const dy = ty - this.y;
+    const dist = Math.hypot(dx, dy);
+    const step = Math.min(dist, TOUCH_SPEED * dt);
+    if (dist > 0.5) {
+      this.x += (dx / dist) * step;
+      this.y += (dy / dist) * step;
+    }
+    this.velocityY = dist > 2 ? Phaser.Math.Clamp(dy / 40, -1, 1) : 0;
   }
 
   /** Kicks the body back a little when shooting. */
