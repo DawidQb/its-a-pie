@@ -15,7 +15,14 @@ export const TEST_LEVEL: LevelDef = {
     { key: near, speed: 160 },
   ],
   waves: [
-    { at: 2, spawns: [{ type: 'apple', y: 0.5, formation: { kind: 'column', count: 3 } }] },
+    {
+      at: 2,
+      spawns: [
+        { type: 'apple', y: 0.5, formation: { kind: 'column', count: 3 } },
+        { type: 'apple', y: 0.2, delay: 2, drop: 'triple' },
+        { type: 'apple', y: 0.8, delay: 2.5, drop: 'bomb' },
+      ],
+    },
     {
       at: 7,
       spawns: [
@@ -26,7 +33,7 @@ export const TEST_LEVEL: LevelDef = {
     {
       at: 14,
       spawns: [
-        { type: 'pumpkin', y: 0.5 },
+        { type: 'pumpkin', y: 0.5, drop: 'rush' },
         { type: 'apple', y: 0.15, delay: 1, path: { kind: 'swoop', speed: 220, rise: 200 } },
         { type: 'apple', y: 0.85, delay: 1, path: { kind: 'swoop', speed: 220, rise: -200 } },
       ],
@@ -34,11 +41,17 @@ export const TEST_LEVEL: LevelDef = {
     {
       at: 22,
       spawns: [
-        { type: 'cream', y: 0.25 },
+        { type: 'cream', y: 0.25, drop: 'shield' },
         { type: 'cream', y: 0.75, delay: 1.2, path: { kind: 'stop', stopX: 880, hold: 4.5 } },
       ],
     },
-    { at: 31, spawns: [{ type: 'tart', y: 0.5 }] },
+    {
+      at: 31,
+      spawns: [
+        { type: 'tart', y: 0.5 },
+        { type: 'apple', y: 0.15, delay: 1, drop: 'heart' },
+      ],
+    },
     {
       at: 36,
       spawns: [

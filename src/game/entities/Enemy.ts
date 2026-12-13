@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../../config';
 import type { EnemyType } from '../enemies/enemyTypes';
+import type { PowerUpId } from '../powerups';
 import { isHovering, pathPosition } from '../waves/paths';
 import type { PathDef } from '../waves/types';
 
@@ -11,6 +12,7 @@ export interface EnemySpawn {
   y: number;
   /** Tracker groups this enemy belongs to (its wave, maybe a swarm). */
   groups: string[];
+  drop?: PowerUpId | 'random';
 }
 
 export interface EnemyContext {
@@ -20,11 +22,14 @@ export interface EnemyContext {
 
 const ESCAPE_MARGIN = 160;
 
+export type DamageSource = 'shot' | 'bomb';
+
 /** A pooled pie. Movement comes from its path; behaviour data from its type. */
 export class Enemy extends Phaser.GameObjects.Image {
   kind!: EnemyType;
   hp = 1;
   groups: string[] = [];
+  drop: PowerUpId | 'random' | undefined;
   /** Bumped on every spawn so delayed callbacks can tell a reused enemy apart. */
   generation = 0;
   private path!: PathDef;
@@ -42,6 +47,7 @@ export class Enemy extends Phaser.GameObjects.Image {
     this.y0 = s.y;
     this.hp = s.type.hp;
     this.groups = s.groups;
+    this.drop = s.drop;
     this.age = 0;
     this.generation += 1;
     this.attackTimer = s.type.attack?.firstDelay ?? 0;
@@ -95,7 +101,7 @@ export class Enemy extends Phaser.GameObjects.Image {
   }
 
   /** Applies damage; returns true when this hit destroyed the enemy. */
-  damage(amount: number, now: number): boolean {
+  damage(amount: number, now: number, _source: DamageSource = 'shot'): boolean {
     this.hp -= amount;
     if (this.hp <= 0) return true;
     this.setTintFill(0xffffff);

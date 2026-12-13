@@ -1,5 +1,6 @@
 import { ENEMY_TYPES, type EnemyType } from '../enemies/enemyTypes';
 import { formationMembers } from './formations';
+import type { PowerUpId } from '../powerups';
 import type { PathDef, WaveDef } from './types';
 import { WAVE_CLEAR_BONUS } from './types';
 import type { WaveTracker } from './WaveTracker';
@@ -16,6 +17,7 @@ export interface ScheduledSpawn {
   x: number;
   y: number;
   groups: string[];
+  drop?: PowerUpId | 'random';
 }
 
 /**
@@ -50,6 +52,7 @@ export function buildSchedule(
           x: SPAWN_X + m.dx,
           y: baseY + m.dy,
           groups,
+          drop: spawn.drop,
         });
       }
       waveTotal += members.length;
