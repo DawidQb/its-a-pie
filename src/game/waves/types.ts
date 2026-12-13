@@ -1,4 +1,5 @@
 import type { EnemyTypeId } from '../enemies/enemyTypes';
+import type { PowerUpId } from '../powerups';
 
 /** Movement over time from the spawn point. Speeds are px/s, times are seconds. */
 export type PathDef =
@@ -30,6 +31,8 @@ export interface SpawnDef {
   formation?: FormationDef;
   /** Bonus for destroying every member of this spawn (defaults to the type's swarm bonus). */
   swarmBonus?: number;
+  /** Guaranteed drop from every member ('random' = any power-up). */
+  drop?: PowerUpId | 'random';
 }
 
 export interface WaveDef {

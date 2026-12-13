@@ -72,6 +72,11 @@ export class Player extends Phaser.GameObjects.Container {
     this.scene.time.delayedCall(90, () => this.torso.clearTint());
   }
 
+  /** Brief invincibility without the hurt flash (shield pop). */
+  protect(now: number, ms: number): void {
+    this.invincibleUntil = now + ms;
+  }
+
   reset(x: number, y: number): void {
     this.setPosition(x, y).setVisible(true).setAlpha(1);
     this.invincibleUntil = 0;

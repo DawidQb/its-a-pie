@@ -65,6 +65,13 @@ export class RunState {
     return this.hearts <= 0;
   }
 
+  /** Adds a heart. Returns false when already at full health. */
+  heal(): boolean {
+    if (this.hearts >= MAX_HEARTS) return false;
+    this.hearts += 1;
+    return true;
+  }
+
   /** Restarts the current level: score back to the level start, full hearts. */
   continueLevel(): void {
     const l = this.current;

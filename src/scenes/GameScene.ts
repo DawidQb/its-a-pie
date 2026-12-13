@@ -3,6 +3,7 @@ import { Img, Sfx } from '../assets/keys';
 import { GAME_HEIGHT, GAME_WIDTH, SceneKeys } from '../config';
 import { audio, t } from '../core/services';
 import { Enemy } from '../game/entities/Enemy';
+import { Pickup } from '../game/entities/Pickup';
 import { Player } from '../game/entities/Player';
 import { Projectile } from '../game/entities/Projectile';
 import { Effects } from '../game/fx/Effects';
@@ -12,6 +13,7 @@ import { InputController } from '../game/input/InputController';
 import { TEST_LEVEL } from '../game/levels/testLevel';
 import type { LevelDef } from '../game/levels/types';
 import { Parallax } from '../game/Parallax';
+import { PowerUps, rollDrop, type PowerUpId } from '../game/powerups';
 import { RunState } from '../game/RunState';
 import { buildSchedule, type ScheduledSpawn } from '../game/waves/schedule';
 import { WaveTracker, type GroupResult } from '../game/waves/WaveTracker';
@@ -21,6 +23,8 @@ const FIRE_INTERVAL = 1 / 6; // ~6 shots per second (PRD §7.2)
 const SHOT_SPEED = 950;
 const SHOT_RADIUS = 14;
 const ENEMY_BULLET_RADIUS = 13;
+const BOMB_DAMAGE = 4;
+const SHIELD_GRACE_MS = 1000;
 const PLAYER_START = { x: 220, y: GAME_HEIGHT / 2 };
 
 type Mode = 'playing' | 'dead' | 'done';
@@ -28,7 +32,7 @@ type Mode = 'playing' | 'dead' | 'done';
 const hit = (ax: number, ay: number, ar: number, bx: number, by: number, br: number) =>
   (ax - bx) ** 2 + (ay - by) ** 2 < (ar + br) ** 2;
 
-/** Gameplay: one level's wave script with Żelka, pies, bullets, scoring and hearts. */
+/** Gameplay: one level's wave script with Żelka, pies, bullets, power-ups, scoring and hearts. */
 export class GameScene extends Phaser.Scene {
   private level!: LevelDef;
   private run!: RunState;
@@ -40,6 +44,9 @@ export class GameScene extends Phaser.Scene {
   private shots!: Phaser.GameObjects.Group;
   private bullets!: Phaser.GameObjects.Group;
   private enemies!: Phaser.GameObjects.Group;
+  private pickups!: Phaser.GameObjects.Group;
+  private shieldBubble!: Phaser.GameObjects.Image;
+  private powerUps = new PowerUps();
   private tracker = new WaveTracker();
   private schedule: ScheduledSpawn[] = [];
   private nextSpawn = 0;
@@ -57,15 +64,18 @@ export class GameScene extends Phaser.Scene {
     this.level = TEST_LEVEL;
     this.run = new RunState();
     this.tracker = new WaveTracker();
+    this.powerUps = new PowerUps();
     this.mode = 'playing';
     this.loop = 0;
     this.overlay = [];
 
     this.parallax = new Parallax(this, this.level.background);
-    this.shots = this.add.group({ classType: Projectile, maxSize: 80 });
-    this.bullets = this.add.group({ classType: Projectile, maxSize: 60 });
+    this.shots = this.add.group({ classType: Projectile, maxSize: 120 });
+    this.bullets = this.add.group({ classType: Projectile, maxSize: 80 });
     this.enemies = this.add.group({ classType: Enemy, maxSize: 60 });
+    this.pickups = this.add.group({ classType: Pickup, maxSize: 12 });
     this.player = new Player(this, PLAYER_START.x, PLAYER_START.y).setDepth(20);
+    this.shieldBubble = this.add.image(0, 0, Img.ShieldBubble).setDepth(21).setVisible(false);
     this.fx = new Effects(this);
     this.hud = new Hud(this);
     this.input2 = new InputController(this);
@@ -87,15 +97,32 @@ export class GameScene extends Phaser.Scene {
       shots: this.shots.countActive(),
       bullets: this.bullets.countActive(),
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) },
+      bombs: this.powerUps.bombs,
+      powerUps: this.powerUps.active(),
+      pickups: (this.pickups.getMatching('active', true) as Pickup[]).map((p) => p.kind),
       stats: this.run.current,
     };
+  }
+
+  /** Debug helper: drop a power-up right in front of Żelka. */
+  debugDrop(kind: PowerUpId): void {
+    this.dropPickup(kind, this.player.x + 160, this.player.y);
   }
 
   update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000;
     this.parallax.update(dt, this.mode === 'dead' ? 0.3 : 1);
     this.player.animate(time, dt);
-    this.hud.update(this.run.score, this.run.hearts, dt);
+    this.updateShieldBubble(time);
+    this.hud.update(
+      {
+        score: this.run.score,
+        hearts: this.run.hearts,
+        bombs: this.powerUps.bombs,
+        powerUps: this.powerUps.active(),
+      },
+      dt,
+    );
 
     if (this.input2.consumePause() && this.mode === 'playing') {
       this.scene.launch(SceneKeys.Pause);
@@ -108,21 +135,21 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.run.tick(delta);
+    this.powerUps.tick(delta);
     this.levelTime += dt;
-    if (this.input2.consumeBomb()) {
-      // Sprinkle Bomb arrives with power-ups in ticket #5.
-    }
+    if (this.input2.consumeBomb()) this.useBomb(time);
 
     this.player.move(this.input2.move, dt);
     this.fireCooldown -= dt;
     if (this.input2.shoot && this.fireCooldown <= 0) {
-      this.fireCooldown = FIRE_INTERVAL;
+      this.fireCooldown = this.powerUps.fireInterval(FIRE_INTERVAL);
       this.fireShot();
     }
 
     this.spawnDue();
     this.stepEnemies(dt, time);
     this.stepProjectiles(dt);
+    this.stepPickups(dt);
     this.collide(time);
     this.checkScriptEnd();
   }
@@ -191,12 +218,22 @@ export class GameScene extends Phaser.Scene {
   // ---- Shooting and movement
 
   private fireShot(): void {
-    const shot = this.shots.get() as Projectile | null;
-    if (!shot) return;
-    shot
-      .fire(Img.ShotPuff, this.player.muzzleX, this.player.muzzleY, SHOT_SPEED, 0, SHOT_RADIUS)
-      .setDepth(15);
-    shot.spin = 0;
+    for (const angle of this.powerUps.shotAngles()) {
+      const shot = this.shots.get() as Projectile | null;
+      if (!shot) break;
+      shot
+        .fire(
+          Img.ShotPuff,
+          this.player.muzzleX,
+          this.player.muzzleY,
+          Math.cos(angle) * SHOT_SPEED,
+          Math.sin(angle) * SHOT_SPEED,
+          SHOT_RADIUS,
+        )
+        .setRotation(angle)
+        .setDepth(15);
+      shot.spin = 0;
+    }
     this.player.kick();
     audio().playSfx(Sfx.Shot, { volume: 0.35, detune: Phaser.Math.Between(-100, 100) });
   }
@@ -204,6 +241,10 @@ export class GameScene extends Phaser.Scene {
   private stepProjectiles(dt: number): void {
     for (const s of this.shots.getMatching('active', true) as Projectile[]) s.step(dt);
     for (const b of this.bullets.getMatching('active', true) as Projectile[]) b.step(dt);
+  }
+
+  private stepPickups(dt: number): void {
+    for (const p of this.pickups.getMatching('active', true) as Pickup[]) p.step(dt);
   }
 
   private stepEnemies(dt: number, now: number): void {
@@ -250,6 +291,49 @@ export class GameScene extends Phaser.Scene {
     );
   }
 
+  // ---- Power-ups
+
+  private dropPickup(kind: PowerUpId, x: number, y: number): void {
+    const p = this.pickups.get() as Pickup | null;
+    p?.drop(kind, x, y).setDepth(18);
+  }
+
+  private collect(p: Pickup): void {
+    p.kill();
+    const bonus = this.powerUps.apply(p.kind, this.run);
+    this.run.addScore(bonus);
+    this.fx.sparkle(p.x, p.y, 12);
+    this.fx.popup(p.x, p.y - 30, bonus ? `+${bonus}` : t(`powerup.${p.kind}`), {
+      color: '#ffe14f',
+      size: 30,
+    });
+    audio().playSfx(Sfx.Pickup);
+  }
+
+  private useBomb(now: number): void {
+    if (!this.powerUps.useBomb()) return;
+    audio().playSfx(Sfx.Bomb);
+    this.fx.bombBlast(this.player.x, this.player.y);
+    for (const b of this.bullets.getMatching('active', true) as Projectile[]) {
+      this.fx.sparkle(b.x, b.y, 3);
+      b.kill();
+    }
+    for (const e of this.enemies.getMatching('active', true) as Enemy[]) {
+      if (e.x > GAME_WIDTH + e.radius) continue; // not on screen yet
+      if (e.damage(BOMB_DAMAGE, now, 'bomb')) this.destroyEnemy(e);
+    }
+  }
+
+  private updateShieldBubble(now: number): void {
+    const on = this.powerUps.shield && this.player.visible;
+    this.shieldBubble.setVisible(on);
+    if (on) {
+      this.shieldBubble
+        .setPosition(this.player.x - 4, this.player.y + 4)
+        .setScale(1 + Math.sin(now / 180) * 0.03);
+    }
+  }
+
   // ---- Collisions, damage and scoring
 
   private collide(now: number): void {
@@ -264,10 +348,14 @@ export class GameScene extends Phaser.Scene {
       }
     }
 
-    if (this.player.isInvincible(now)) return;
     const px = this.player.hitX;
     const py = this.player.hitY;
     const pr = this.player.hitRadius;
+    for (const p of this.pickups.getMatching('active', true) as Pickup[]) {
+      if (hit(px, py, pr + 20, p.x, p.y, p.radius)) this.collect(p);
+    }
+
+    if (this.player.isInvincible(now)) return;
     for (const b of this.bullets.getMatching('active', true) as Projectile[]) {
       if (hit(px, py, pr, b.x, b.y, b.radius)) {
         b.kill();
@@ -291,6 +379,8 @@ export class GameScene extends Phaser.Scene {
     this.fx.splat(e.x, e.y, crust, filling, e.radius / 34);
     this.fx.popup(e.x, e.y - 20, `+${points}`);
     audio().playSfx(Sfx.Splat, { detune: Phaser.Math.Between(-200, 200) });
+    const drop = rollDrop(e.drop);
+    if (drop) this.dropPickup(drop, e.x, e.y);
     this.onGroupsDone(this.tracker.kill(e.groups), e.x, e.y);
   }
 
@@ -314,6 +404,12 @@ export class GameScene extends Phaser.Scene {
   }
 
   private hurtPlayer(now: number): void {
+    if (this.powerUps.absorbHit()) {
+      this.player.protect(now, SHIELD_GRACE_MS);
+      this.fx.sparkle(this.player.x, this.player.y, 16);
+      audio().playSfx(Sfx.ShieldPop);
+      return;
+    }
     const dead = this.run.hit();
     this.player.hurt(now);
     this.cameras.main.shake(180, 0.006);
@@ -361,14 +457,15 @@ export class GameScene extends Phaser.Scene {
     this.overlay = [];
     this.clearField();
     this.run.continueLevel();
+    this.powerUps.clear();
     this.player.reset(PLAYER_START.x, PLAYER_START.y);
     this.mode = 'playing';
     this.startScript();
   }
 
   private clearField(): void {
-    for (const g of [this.shots, this.bullets, this.enemies]) {
-      for (const o of g.getMatching('active', true) as (Projectile | Enemy)[]) o.kill();
+    for (const g of [this.shots, this.bullets, this.enemies, this.pickups]) {
+      for (const o of g.getMatching('active', true) as (Projectile | Enemy | Pickup)[]) o.kill();
     }
   }
 }
