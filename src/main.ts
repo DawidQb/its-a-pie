@@ -9,6 +9,9 @@ import { PreloadScene } from './scenes/PreloadScene';
 import { MenuScene } from './scenes/MenuScene';
 import { GameScene } from './scenes/GameScene';
 import { PauseScene } from './scenes/PauseScene';
+import { SettingsScene } from './scenes/SettingsScene';
+import { IntroScene } from './scenes/IntroScene';
+import { HighScoresScene } from './scenes/HighScoresScene';
 import { i18n } from './core/services';
 import { initRotateOverlay } from './ui/rotateOverlay';
 
@@ -27,7 +30,16 @@ const game = new Phaser.Game({
   },
   input: { activePointers: 3 },
   render: { antialias: true, roundPixels: false },
-  scene: [BootScene, PreloadScene, MenuScene, GameScene, PauseScene],
+  scene: [
+    BootScene,
+    PreloadScene,
+    MenuScene,
+    GameScene,
+    PauseScene,
+    SettingsScene,
+    IntroScene,
+    HighScoresScene,
+  ],
 });
 
 // Handy for debugging in the browser console.
