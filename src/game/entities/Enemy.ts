@@ -58,6 +58,7 @@ export class Enemy extends Phaser.GameObjects.Image {
   private wobbleSeed = 0;
   private readonly attachments: Attachment[] = [];
   private costumeImg: Phaser.GameObjects.Image | null = null;
+  private shieldImg: Phaser.GameObjects.Image | null = null;
 
   spawn(s: EnemySpawn): this {
     this.kind = s.type;
@@ -80,7 +81,12 @@ export class Enemy extends Phaser.GameObjects.Image {
       .clearTint();
     this.attachments.length = 0;
     this.costumeImg?.setVisible(false);
+    this.shieldImg?.setVisible(false);
     if (s.costume) this.wearCostume(s.costume);
+    if (s.type.shield) {
+      this.shieldImg ??= this.scene.add.image(0, 0, 'enemy-shield');
+      this.attach(this.shieldImg.setVisible(true), -this.width / 2 - 2, 4);
+    }
     this.syncAttachments();
     return this;
   }
@@ -151,6 +157,14 @@ export class Enemy extends Phaser.GameObjects.Image {
       this.y < -ESCAPE_MARGIN ||
       this.y > GAME_HEIGHT + ESCAPE_MARGIN
     );
+  }
+
+  /**
+   * True when the tin shield stops a shot: it covers the front (left) of the pie, except near
+   * its top and bottom edges. Shots from above, from below or at an angle get through.
+   */
+  blocks(x: number, y: number): boolean {
+    return !!this.kind.shield && x < this.x && Math.abs(y - this.y) < this.radius * 0.55;
   }
 
   /** Applies damage; returns true when this hit destroyed the enemy. */

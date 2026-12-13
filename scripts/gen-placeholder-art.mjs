@@ -369,6 +369,33 @@ write(
   `<rect x="2" y="2" width="36" height="10" rx="4" fill="#ffd54f" ${stroke(3)}/>`,
 );
 
+write(
+  'boss-diva-stage',
+  'bosses/diva-stage.svg',
+  360,
+  90,
+  `
+  <rect x="6" y="20" width="348" height="64" rx="10" fill="#2a1a6e" ${stroke(5)}/>
+  <rect x="20" y="6" width="320" height="22" rx="8" fill="#ff4fd8" ${stroke(4)}/>
+  ${[50, 110, 170, 230, 290].map((x, i) => `<circle cx="${x}" cy="52" r="9" fill="${['#ffe14f', '#4fe3ff', '#9dff4f'][i % 3]}"/>`).join('')}`,
+);
+write(
+  'bullet-note',
+  'projectiles/note.svg',
+  28,
+  34,
+  `
+  <path d="M19 4 L19 24" ${stroke(4)}/><path d="M19 4 Q26 8 24 15" ${stroke(4)} fill="none"/>
+  <ellipse cx="12" cy="25" rx="9" ry="7" fill="#ff4fd8" ${stroke(3)} transform="rotate(-20 12 25)"/>`,
+);
+write(
+  'fx-wind',
+  'fx/wind.svg',
+  120,
+  16,
+  `<path d="M4 8 Q40 2 70 8 T116 8" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>`,
+);
+
 // ---- Power-ups
 const bubble = (inner, color) =>
   `<circle cx="32" cy="32" r="28" fill="${color}" ${stroke(4)}/><circle cx="22" cy="20" r="7" fill="#fff" opacity="0.6"/>${inner}`;

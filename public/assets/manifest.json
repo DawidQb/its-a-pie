@@ -151,6 +151,21 @@
       "width": 40,
       "height": 14
     },
+    "boss-diva-stage": {
+      "file": "images/bosses/diva-stage.svg",
+      "width": 360,
+      "height": 90
+    },
+    "bullet-note": {
+      "file": "images/projectiles/note.svg",
+      "width": 28,
+      "height": 34
+    },
+    "fx-wind": {
+      "file": "images/fx/wind.svg",
+      "width": 120,
+      "height": 16
+    },
     "pu-triple": {
       "file": "images/powerups/triple.svg",
       "width": 64,

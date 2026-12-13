@@ -5,8 +5,10 @@ import { audio, t } from '../core/services';
 import type { StringKey } from '../i18n/i18n';
 import type { Boss, BossContext } from '../game/bosses/Boss';
 import { CurrywurstPie } from '../game/bosses/CurrywurstPie';
+import { DivaPie } from '../game/bosses/DivaPie';
+import { Scoreboard, StageLights } from '../game/fx/Arena';
 import { GiantApplePie } from '../game/bosses/GiantApplePie';
-import { ENEMY_TYPES } from '../game/enemies/enemyTypes';
+import { ENEMY_TYPES, type EnemyTypeId } from '../game/enemies/enemyTypes';
 import { Enemy } from '../game/entities/Enemy';
 import { Pickup } from '../game/entities/Pickup';
 import { Player } from '../game/entities/Player';
@@ -52,7 +54,7 @@ export interface GameData {
 const BOSSES: Record<BossId, ((ctx: BossContext) => Boss) | undefined> = {
   apple: (ctx) => new GiantApplePie(ctx),
   currywurst: (ctx) => new CurrywurstPie(ctx),
-  diva: undefined,
+  diva: (ctx) => new DivaPie(ctx),
 };
 
 const hit = (ax: number, ay: number, ar: number, bx: number, by: number, br: number) =>
@@ -88,6 +90,9 @@ export class GameScene extends Phaser.Scene {
   private push = { vx: 0, vy: 0 };
   private overlay: Phaser.GameObjects.GameObject[] = [];
   private disposeMenu: (() => void) | null = null;
+  private scoreboard: Scoreboard | null = null;
+  private stageLights: StageLights | null = null;
+  private wavesCleared = 0;
 
   constructor() {
     super(SceneKeys.Game);
@@ -108,6 +113,9 @@ export class GameScene extends Phaser.Scene {
     this.fireCooldown = 0;
 
     this.parallax = new Parallax(this, this.level.background);
+    this.wavesCleared = 0;
+    this.scoreboard = this.level.songContest ? new Scoreboard(this, -98.5) : null;
+    this.stageLights = this.level.songContest ? new StageLights(this, -98.7) : null;
     this.shots = this.add.group({ classType: Projectile, maxSize: 120 });
     this.bullets = this.add.group({ classType: Projectile, maxSize: 120 });
     this.enemies = this.add.group({ classType: Enemy, maxSize: 60 });
@@ -178,6 +186,7 @@ export class GameScene extends Phaser.Scene {
   update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000;
     this.parallax.update(dt, this.mode === 'dead' ? 0.3 : 1);
+    this.stageLights?.update(dt);
     this.player.animate(time, dt);
     this.updateShieldBubble(time);
     this.touch.update(this.powerUps.bombs);
@@ -305,6 +314,7 @@ export class GameScene extends Phaser.Scene {
         telegraph(this, target, ms, () => target.active && this.mode === 'boss', onFire, opts),
       clearBullets: () => this.clearBullets(),
       sfx: (key, volume) => audio().playSfx(key, { volume }),
+      playMusic: (key) => audio().playMusic(key, { fade: 500, syncPosition: true }),
       announce: (key: StringKey) => this.banner(t(key), 900, '#ffe14f'),
       setPlayerPush: (vx, vy) => (this.push = { vx, vy }),
       onDefeated: (boss) => this.onBossDefeated(boss),
@@ -568,7 +578,7 @@ export class GameScene extends Phaser.Scene {
   private collide(now: number): void {
     const enemies = this.enemies.getMatching('active', true) as Enemy[];
     const boss = this.boss;
-    for (const s of this.shots.getMatching('active', true) as Projectile[]) {
+    shots: for (const s of this.shots.getMatching('active', true) as Projectile[]) {
       if (boss?.hits(s.x, s.y, s.radius)) {
         s.kill();
         if (!boss.damage(1, now)) this.fx.sparkle(s.x, s.y, 1);
@@ -577,6 +587,12 @@ export class GameScene extends Phaser.Scene {
       for (const e of enemies) {
         if (!e.active || !hit(s.x, s.y, s.radius, e.x, e.y, e.radius)) continue;
         s.kill();
+        if (e.blocks(s.x, s.y)) {
+          // Clink: the tin shield stops shots from the front.
+          this.fx.sparkle(s.x, s.y, 2);
+          audio().playSfx(Sfx.ShieldPop, { volume: 0.25, rate: 1.6 });
+          continue shots;
+        }
         if (e.damage(1, now)) this.destroyEnemy(e);
         else this.fx.sparkle(s.x, s.y, 3);
         break;
@@ -613,8 +629,10 @@ export class GameScene extends Phaser.Scene {
   }
 
   private destroyEnemy(e: Enemy): void {
-    const { points, crust, filling } = e.kind;
+    const { points, crust, filling, splitInto } = e.kind;
+    if (splitInto) this.split(e, splitInto.type, splitInto.count);
     e.kill();
+    this.scoreboard?.score();
     this.run.addScore(points);
     this.fx.splat(e.x, e.y, crust, filling, e.radius / 34);
     this.fx.popup(e.x, e.y - 20, `+${points}`);
@@ -622,6 +640,29 @@ export class GameScene extends Phaser.Scene {
     const drop = rollDrop(e.drop);
     if (drop) this.dropPickup(drop, e.x, e.y);
     this.onGroupsDone(this.tracker.kill(e.groups), e.x, e.y);
+  }
+
+  /** Meringue Pie: small pies burst out and join the same wave (so its bonus still counts). */
+  private split(e: Enemy, type: EnemyTypeId, count: number): void {
+    for (const id of e.groups) this.tracker.addMembers(id, count);
+    for (let i = 0; i < count; i++) {
+      const child = this.enemies.get() as Enemy | null;
+      if (!child) {
+        this.tracker.escape(e.groups);
+        continue;
+      }
+      const rise = (i - (count - 1) / 2) * 260;
+      child
+        .spawn({
+          type: ENEMY_TYPES[type],
+          path: { kind: 'swoop', speed: 230, rise, duration: 1.4 },
+          x: e.x,
+          y: e.y,
+          groups: e.groups,
+          costume: this.level.costume,
+        })
+        .setDepth(10);
+    }
   }
 
   private onGroupsDone(results: GroupResult[], x = GAME_WIDTH / 2, y = GAME_HEIGHT / 2): void {
@@ -633,6 +674,12 @@ export class GameScene extends Phaser.Scene {
           color: '#ffe14f',
           size: 34,
         });
+      } else if (this.level.songContest) {
+        // "12 points!" alternating with "douze points!" (PRD §8, L3).
+        const key = this.wavesCleared++ % 2 === 0 ? 'game.twelvePoints' : 'game.douzePoints';
+        this.fx.popup(GAME_WIDTH / 2, 150, `${t(key)} +${r.bonus}`, { color: '#ffe14f', size: 48 });
+        audio().playSfx(Sfx.TwelvePoints);
+        continue;
       } else {
         this.fx.popup(GAME_WIDTH / 2, 150, t('game.waveCleared', { points: r.bonus }), {
           color: '#9dff4f',
