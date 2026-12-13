@@ -18,7 +18,7 @@ scripted Playwright sessions. The real-device checks at the end are still to do 
 
 ## Non-functional checks (PRD §15)
 
-- **Length and difficulty**: a bot that aims and dodges played the whole game unassisted in
+- **Length and difficulty**: _(update: levels were later shortened to 70–90 s of waves each; the bot reaches the bosses after 75.6 s, 77.2 s and 78.9 s, so a whole run is now about 6–8 min)_. Originally: a bot that aims and dodges played the whole game unassisted in
   **12.5 min** (L1 4:02, L2 4:06, L3 4:18 including bosses and tallies), **0 deaths, 4 hits**,
   129,100 points. That's inside the 12–15 min target and easy and generous, so I left the tuning as it is.
 - **Performance**: steady **60 fps** (p95 frame 16.8 ms) in the busiest boss phases of all three

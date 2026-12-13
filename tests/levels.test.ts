@@ -5,10 +5,10 @@ import { buildSchedule } from '../src/game/waves/schedule';
 import { WaveTracker } from '../src/game/waves/WaveTracker';
 
 describe.each(LEVELS.map((l) => [l.number, l] as const))('level %i', (_n, level) => {
-  it('has about 3 minutes of waves', () => {
+  it('reaches the boss after about 70-90 seconds of waves', () => {
     const last = Math.max(...level.waves.map((w) => w.at));
-    expect(last).toBeGreaterThan(150);
-    expect(last).toBeLessThan(200);
+    expect(last).toBeGreaterThanOrEqual(60);
+    expect(last).toBeLessThanOrEqual(75);
   });
 
   it('waves are in time order and only use known enemy types', () => {

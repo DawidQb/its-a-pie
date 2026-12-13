@@ -17,7 +17,7 @@ The look and feel recall Flash games from around 2010: bright vector art, bouncy
 
 ### 1.2 Goals
 
-- A complete, polished playthrough of 3 levels and 3 bosses in about 12–15 minutes.
+- A complete, polished playthrough of 3 levels and 3 bosses in about 6–8 minutes.
 - Works well on desktop with a keyboard and on phones and tablets with touch.
 - Polish and English, with Polish as the default.
 - All art, music and sound effects are made for the project and can be swapped later without code changes.
@@ -88,7 +88,7 @@ Boot/Preload → Main Menu → Intro Comic (skippable) → Level 1 → Level 2 �
 
 ### 4.3 Level shape
 
-- Each level has scripted waves (about 3 minutes), then a boss fight.
+- Each level has scripted waves (70–90 seconds until the boss appears), then a boss fight.
 - A title card at the start of each level, e.g. "Level 2 — Berlin".
 - Defeating the boss leads to a short "level cleared" tally (score, hits taken, bonus), then the next level.
 

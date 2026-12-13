@@ -31,18 +31,10 @@ export const LEVEL_3: LevelDef = {
         { type: 'blueberry', y: 0.7, delay: 1, formation: { kind: 'train', count: 4 } },
       ],
     },
-    { at: 10, spawns: [{ type: 'meringue', y: 0.5, drop: 'triple' }] },
+    { at: 8, spawns: [{ type: 'meringue', y: 0.5, drop: 'triple' }] },
+    { at: 14, spawns: [{ type: 'shielded', y: 0.5, drop: 'bomb' }] },
     {
-      at: 16,
-      spawns: [
-        { type: 'meringue', y: 0.3 },
-        { type: 'meringue', y: 0.7, delay: 1.5 },
-        { type: 'apple', y: 0.5, delay: 3, formation: { kind: 'column', count: 3 } },
-      ],
-    },
-    { at: 24, spawns: [{ type: 'shielded', y: 0.5, drop: 'bomb' }] },
-    {
-      at: 31,
+      at: 20,
       spawns: [
         { type: 'shielded', y: 0.3 },
         { type: 'shielded', y: 0.7, delay: 1.5 },
@@ -50,7 +42,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 39,
+      at: 26,
       spawns: [
         { type: 'cream', y: 0.2 },
         { type: 'cream', y: 0.8, delay: 0.8, path: { kind: 'stop', stopX: 900, hold: 4.5 } },
@@ -58,7 +50,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 47,
+      at: 32,
       spawns: [
         { type: 'pumpkin', y: 0.5, drop: 'rush' },
         { type: 'meringue', y: 0.2, delay: 1 },
@@ -66,15 +58,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 55,
-      spawns: [
-        { type: 'tart', y: 0.25 },
-        { type: 'tart', y: 0.75, delay: 1 },
-        { type: 'shielded', y: 0.5, delay: 2.5 },
-      ],
-    },
-    {
-      at: 63,
+      at: 38,
       spawns: [
         { type: 'apple', y: 0.5, formation: { kind: 'v', count: 7 } },
         {
@@ -94,7 +78,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 71,
+      at: 44,
       spawns: [
         { type: 'cream', y: 0.5, drop: 'shield' },
         { type: 'meringue', y: 0.2, delay: 1.5 },
@@ -102,15 +86,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 80,
-      spawns: [
-        { type: 'blueberry', y: 0.3, formation: { kind: 'train', count: 5 } },
-        { type: 'blueberry', y: 0.7, formation: { kind: 'train', count: 5 } },
-        { type: 'pumpkin', y: 0.5, delay: 2.5 },
-      ],
-    },
-    {
-      at: 89,
+      at: 50,
       spawns: [
         { type: 'tart', y: 0.5, formation: { kind: 'v', count: 8, spacing: 46 } },
         { type: 'meringue', y: 0.25, delay: 2 },
@@ -118,7 +94,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 98,
+      at: 55,
       spawns: [
         { type: 'shielded', y: 0.2 },
         { type: 'shielded', y: 0.5, delay: 1 },
@@ -126,21 +102,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 107,
-      spawns: [
-        { type: 'cream', y: 0.25 },
-        { type: 'cream', y: 0.75, delay: 0.6 },
-        {
-          type: 'apple',
-          y: 0.5,
-          delay: 1.5,
-          formation: { kind: 'column', count: 4, spacing: 100 },
-        },
-        { type: 'tart', y: 0.5, delay: 4 },
-      ],
-    },
-    {
-      at: 116,
+      at: 60,
       spawns: [
         { type: 'pumpkin', y: 0.3 },
         { type: 'pumpkin', y: 0.7, delay: 0.5 },
@@ -148,24 +110,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 124,
-      spawns: [
-        { type: 'blueberry', y: 0.5, formation: { kind: 'v', count: 7 } },
-        { type: 'shielded', y: 0.2, delay: 2 },
-        { type: 'tart', y: 0.8, delay: 3 },
-      ],
-    },
-    {
-      at: 133,
-      spawns: [
-        { type: 'meringue', y: 0.2 },
-        { type: 'meringue', y: 0.5, delay: 1 },
-        { type: 'meringue', y: 0.8, delay: 2 },
-        { type: 'apple', y: 0.35, delay: 3, formation: { kind: 'train', count: 4 } },
-      ],
-    },
-    {
-      at: 142,
+      at: 65,
       spawns: [
         { type: 'cream', y: 0.5 },
         { type: 'shielded', y: 0.25, delay: 1 },
@@ -174,24 +119,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     {
-      at: 151,
-      spawns: [
-        { type: 'apple', y: 0.2, formation: { kind: 'train', count: 5 } },
-        { type: 'apple', y: 0.8, formation: { kind: 'train', count: 5 } },
-        { type: 'blueberry', y: 0.5, delay: 1, formation: { kind: 'train', count: 5 } },
-      ],
-    },
-    {
-      at: 160,
-      spawns: [
-        { type: 'pumpkin', y: 0.5 },
-        { type: 'meringue', y: 0.2, delay: 1 },
-        { type: 'shielded', y: 0.8, delay: 1 },
-        { type: 'tart', y: 0.3, delay: 3 },
-      ],
-    },
-    {
-      at: 170,
+      at: 71,
       spawns: [
         { type: 'cream', y: 0.2 },
         { type: 'cream', y: 0.8, delay: 0.5, path: { kind: 'stop', stopX: 900, hold: 4.5 } },
