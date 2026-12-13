@@ -256,6 +256,11 @@
       "width": 840,
       "height": 340
     },
+    "fx-confetti": {
+      "file": "images/fx/confetti.svg",
+      "width": 14,
+      "height": 20
+    },
     "logo-pie": {
       "file": "images/ui/logo-pie.svg",
       "width": 64,

@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import type { AssetManifest } from '../assets/manifest';
 import { AudioManager } from '../audio/AudioManager';
 import { I18n, type Params, type StringKey } from '../i18n/i18n';
+import { HighScores } from '../game/highScores';
 import { Settings } from './settings';
 import { SafeStorage } from './storage';
 
@@ -9,6 +10,7 @@ import { SafeStorage } from './storage';
 export const storage = new SafeStorage();
 export const settings = new Settings(storage);
 export const i18n = new I18n(settings.get().language);
+export const highScores = new HighScores(storage);
 
 // Keep i18n and settings in step: switching language anywhere saves it.
 settings.events.on('change', ({ data }) => i18n.setLanguage(data.language));

@@ -613,6 +613,13 @@ write(
   );
 }
 write(
+  'fx-confetti',
+  'fx/confetti.svg',
+  14,
+  20,
+  `<rect x="1" y="1" width="12" height="18" rx="3" fill="#ffffff"/>`,
+);
+write(
   'logo-pie',
   'ui/logo-pie.svg',
   64,
