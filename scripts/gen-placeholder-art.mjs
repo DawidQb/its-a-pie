@@ -67,7 +67,7 @@ write(
   150,
   120,
   `
-  <path d="M30 70 L10 78" ${stroke(10)} stroke="#f7b6d2"/>
+  <path d="M30 70 L10 78" stroke="#f7b6d2" stroke-width="10" stroke-linecap="round"/>
   <path d="M40 62 Q55 50 75 56 L86 82 Q60 92 38 86 Z" fill="#f9c6dd" ${stroke()}/>
   <path d="M38 86 L14 96 L10 88 Z" fill="#c9a07a" ${stroke(4)}/>
   <path d="M50 66 L58 76 L66 66 Z" fill="#e8a2b6" ${stroke(3)}/>
@@ -133,8 +133,9 @@ write(
   64,
   64,
   `
-  <circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="6"/>
-  <circle cx="32" cy="32" r="26" fill="none" stroke="#ff3d6e" stroke-width="3" stroke-dasharray="8 6"/>`,
+  <circle cx="32" cy="32" r="26" fill="#ff3d6e" fill-opacity="0.18" stroke="#fff" stroke-width="9"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#ff3d6e" stroke-width="5" stroke-dasharray="10 6"/>
+  <path d="M32 18 V36 M32 43 V45" stroke="#ff3d6e" stroke-width="6" stroke-linecap="round"/>`,
 );
 
 // ---- Enemies (facing left)
