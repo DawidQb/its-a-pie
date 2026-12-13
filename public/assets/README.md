@@ -24,11 +24,17 @@ the manifest:
 
 ```sh
 node scripts/gen-art.mjs                # SVGs
-node scripts/gen-placeholder-audio.mjs  # MP3s (needs ffmpeg)
+node scripts/gen-audio.mjs              # MP3s (needs ffmpeg)
 ```
 
 Re-running a script overwrites its files, so if you've replaced a file by hand, don't re-run it
 (or remove that file's `write(...)` call first).
+
+Music and sound effects are synthesized in code too (`scripts/audio/`): a small offline synth
+(band-limited oscillators, a resonant filter, synthesized drums, delay, sidechain pumping). Songs
+render a whole number of bars and wrap their tail to the start, so loops are seamless.
+`music-l3-keychange` is the Level 3 song a whole tone up, with the same length and tempo, so the
+game can switch to it mid-song.
 
 Splat, crumb, drop and confetti are drawn near-white because the game tints them per pie.
 Background layers tile horizontally, so their left and right edges must match.
