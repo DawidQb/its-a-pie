@@ -16,7 +16,7 @@ export const LEVEL_3: LevelDef = {
   bossMusic: Music.Level3,
   boss: 'diva',
   songContest: true,
-  costume: { texture: 'costume-sequins', anchorX: 0, anchorY: 0.22, width: 0.72 },
+  costume: { texture: 'costume-sequins', anchorX: 0, anchorY: -0.18, width: 0.8 },
   background: [
     { key: sky, speed: 0 },
     { key: far, speed: 0 },

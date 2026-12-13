@@ -1,3 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="48" viewBox="0 0 72 48">
-<rect x="3" y="3" width="66" height="42" rx="8" fill="#fff" stroke="#3b1033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 24 H69 V37 Q69 45 61 45 H11 Q3 45 3 37 Z" fill="#dc143c" stroke="#3b1033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <clipPath id="f"><rect x="3" y="3" width="66" height="42" rx="8"/></clipPath>
+  <g clip-path="url(#f)"><rect x="3" y="3" width="66" height="21" fill="#ffffff"/><rect x="3" y="24" width="66" height="21" fill="#dc143c"/></g>
+  <rect x="3" y="3" width="66" height="42" rx="8" fill="none" stroke="#3b1033" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10 9 L34 9" stroke="#e6e6ef" stroke-width="3" stroke-linecap="round"/>
 </svg>

@@ -4,6 +4,6 @@
   <path d="M18 38 L20 52 M32 38 L32 52 M46 38 L44 52" stroke="#3b1033" stroke-opacity="0.35" stroke-width="3"/>
   <path d="M5 35 Q32 4 59 35 Q32 44 5 35 Z" fill="#f4bf6a" stroke="#3b1033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M20 26 L26 33 M32 22 L32 31 M44 26 L38 33" stroke="#3b1033" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
-  <ellipse cx="22" cy="24" rx="6" ry="3" fill="#fff" opacity="0.6" transform="rotate(-25 22 24)"/>
+  <ellipse cx="22" cy="24" rx="6" ry="3" fill="#fff" opacity="0.7" transform="rotate(-25 22 24)"/>
   <path d="M26 12 Q22 6 26 1 M38 12 Q34 6 38 1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>
 </svg>

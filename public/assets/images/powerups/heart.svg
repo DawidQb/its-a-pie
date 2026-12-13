@@ -1,3 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<circle cx="32" cy="32" r="28" fill="#ffd1ea" stroke="#3b1033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="20" r="7" fill="#fff" opacity="0.6"/><path d="M32 48 Q12 34 16 24 Q20 14 32 22 Q44 14 48 24 Q52 34 32 48 Z" fill="#ff3d6e" stroke="#3b1033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<defs><radialGradient id="r1" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.55" stop-color="#ff4f7b" stop-opacity="1"/><stop offset="1" stop-color="#ff4f7b" stop-opacity="1"/></radialGradient></defs>
+  <circle cx="32" cy="32" r="26" fill="url(#r1)" stroke="#3b1033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32 48 Q14 36 16 24 Q20 14 32 22 Q44 14 48 24 Q50 36 32 48 Z" fill="#ff2f5d" stroke="#3b1033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="25" cy="24" rx="4" ry="2.5" fill="#fff" opacity="0.7" transform="rotate(-25 25 24)"/>
+  <path d="M14 22 Q20 12 32 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>
 </svg>

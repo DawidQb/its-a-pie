@@ -1,3 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="36" viewBox="0 0 40 36">
-<path d="M20 33 Q2 20 4 11 Q7 2 20 9 Q33 2 36 11 Q38 20 20 33 Z" fill="#ff3d6e" stroke="#3b1033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="#fff" opacity="0.7"/>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a9c" stop-opacity="1"/><stop offset="1" stop-color="#e0144d" stop-opacity="1"/></linearGradient></defs><path d="M20 33 Q2 21 4 11 Q8 1 20 9 Q32 1 36 11 Q38 21 20 33 Z" fill="url(#g1)" stroke="#3b1033" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="12" cy="11" rx="4" ry="2.5" fill="#fff" opacity="0.7" transform="rotate(-25 12 11)"/>
 </svg>

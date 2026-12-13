@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="170" height="150" viewBox="0 0 170 150">
-
-  <ellipse cx="85" cy="75" rx="80" ry="70" fill="#9ef0ff" fill-opacity="0.25" stroke="#4fe3ff" stroke-width="5"/>
-  <path d="M40 40 Q60 15 95 15" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.8"/>
+<defs><radialGradient id="r1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.75" stop-color="#7ff6e6" stop-opacity="0.18"/><stop offset="1" stop-color="#2ec4b6" stop-opacity="0.55"/></radialGradient></defs>
+  <ellipse cx="85" cy="75" rx="80" ry="70" fill="url(#r1)" stroke="#2ec4b6" stroke-width="5" stroke-opacity="0.9"/>
+  <ellipse cx="85" cy="75" rx="80" ry="70" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.8" stroke-dasharray="4 10"/>
+  <path d="M30 50 Q50 20 85 14" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <path d="M140 32 Q141.2 38.8 148 40 Q141.2 41.2 140 48 Q138.8 41.2 132 40 Q138.8 38.8 140 32 Z" fill="#fff" />
 </svg>

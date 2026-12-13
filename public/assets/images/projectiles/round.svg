@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
-
-  <circle cx="13" cy="13" r="10" fill="#ffe14d" stroke="#3b1033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#fff"/>
+<defs><radialGradient id="r1" cx="0.35" cy="0.35" r="0.65"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.5" stop-color="#ff9fd0" stop-opacity="1"/><stop offset="1" stop-color="#e0207f" stop-opacity="1"/></radialGradient></defs><circle cx="13" cy="13" r="10" fill="url(#r1)" stroke="#3b1033" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/>
 </svg>

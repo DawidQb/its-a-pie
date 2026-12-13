@@ -21,26 +21,6 @@
       "width": 200,
       "height": 240
     },
-    "shot-puff": {
-      "file": "images/projectiles/puff.svg",
-      "width": 40,
-      "height": 30
-    },
-    "bullet-cream": {
-      "file": "images/projectiles/cream.svg",
-      "width": 34,
-      "height": 34
-    },
-    "bullet-round": {
-      "file": "images/projectiles/round.svg",
-      "width": 26,
-      "height": 26
-    },
-    "fx-telegraph": {
-      "file": "images/fx/telegraph.svg",
-      "width": 64,
-      "height": 64
-    },
     "enemy-apple": {
       "file": "images/enemies/apple.svg",
       "width": 96,
@@ -86,6 +66,11 @@
       "width": 34,
       "height": 90
     },
+    "enemy-apple-chunk": {
+      "file": "images/enemies/apple-chunk.svg",
+      "width": 44,
+      "height": 40
+    },
     "costume-berlin": {
       "file": "images/enemies/costume-berlin.svg",
       "width": 60,
@@ -94,10 +79,15 @@
     "costume-sequins": {
       "file": "images/enemies/costume-sequins.svg",
       "width": 80,
-      "height": 50
+      "height": 34
     },
     "boss-apple": {
       "file": "images/bosses/apple.svg",
+      "width": 320,
+      "height": 260
+    },
+    "boss-apple-open": {
+      "file": "images/bosses/apple-open.svg",
       "width": 320,
       "height": 260
     },
@@ -106,35 +96,40 @@
       "width": 320,
       "height": 260
     },
+    "boss-currywurst-pommes": {
+      "file": "images/bosses/currywurst-pommes.svg",
+      "width": 320,
+      "height": 260
+    },
     "boss-diva": {
       "file": "images/bosses/diva.svg",
       "width": 320,
       "height": 300
     },
-    "boss-apple-open": {
-      "file": "images/bosses/apple-open.svg",
-      "width": 320,
-      "height": 260
+    "boss-diva-stage": {
+      "file": "images/bosses/diva-stage.svg",
+      "width": 360,
+      "height": 90
     },
-    "enemy-apple-chunk": {
-      "file": "images/enemies/apple-chunk.svg",
-      "width": 44,
-      "height": 40
+    "shot-puff": {
+      "file": "images/projectiles/puff.svg",
+      "width": 40,
+      "height": 30
+    },
+    "bullet-cream": {
+      "file": "images/projectiles/cream.svg",
+      "width": 34,
+      "height": 34
+    },
+    "bullet-round": {
+      "file": "images/projectiles/round.svg",
+      "width": 26,
+      "height": 26
     },
     "bullet-apple-slice": {
       "file": "images/projectiles/apple-slice.svg",
       "width": 34,
       "height": 24
-    },
-    "fx-steam": {
-      "file": "images/fx/steam.svg",
-      "width": 40,
-      "height": 32
-    },
-    "boss-currywurst-pommes": {
-      "file": "images/bosses/currywurst-pommes.svg",
-      "width": 320,
-      "height": 260
     },
     "bullet-curry": {
       "file": "images/projectiles/curry.svg",
@@ -151,15 +146,20 @@
       "width": 40,
       "height": 14
     },
-    "boss-diva-stage": {
-      "file": "images/bosses/diva-stage.svg",
-      "width": 360,
-      "height": 90
-    },
     "bullet-note": {
       "file": "images/projectiles/note.svg",
       "width": 28,
       "height": 34
+    },
+    "fx-telegraph": {
+      "file": "images/fx/telegraph.svg",
+      "width": 64,
+      "height": 64
+    },
+    "fx-steam": {
+      "file": "images/fx/steam.svg",
+      "width": 40,
+      "height": 32
     },
     "fx-wind": {
       "file": "images/fx/wind.svg",
@@ -216,6 +216,11 @@
       "width": 24,
       "height": 24
     },
+    "fx-confetti": {
+      "file": "images/fx/confetti.svg",
+      "width": 14,
+      "height": 20
+    },
     "hud-heart": {
       "file": "images/ui/heart.svg",
       "width": 40,
@@ -231,8 +236,8 @@
       "width": 36,
       "height": 36
     },
-    "ui-pause": {
-      "file": "images/ui/pause.svg",
+    "logo-pie": {
+      "file": "images/ui/logo-pie.svg",
       "width": 64,
       "height": 64
     },
@@ -240,6 +245,16 @@
       "file": "images/ui/button.svg",
       "width": 320,
       "height": 84
+    },
+    "ui-button-round": {
+      "file": "images/ui/button-round.svg",
+      "width": 120,
+      "height": 120
+    },
+    "ui-pause": {
+      "file": "images/ui/pause.svg",
+      "width": 64,
+      "height": 64
     },
     "flag-pl": {
       "file": "images/ui/flag-pl.svg",
@@ -255,21 +270,6 @@
       "file": "images/ui/logo.svg",
       "width": 840,
       "height": 340
-    },
-    "fx-confetti": {
-      "file": "images/fx/confetti.svg",
-      "width": 14,
-      "height": 20
-    },
-    "logo-pie": {
-      "file": "images/ui/logo-pie.svg",
-      "width": 64,
-      "height": 64
-    },
-    "ui-button-round": {
-      "file": "images/ui/button-round.svg",
-      "width": 120,
-      "height": 120
     },
     "bg-l1-sky": {
       "file": "images/backgrounds/l1/sky.svg",

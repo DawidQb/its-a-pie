@@ -15,13 +15,20 @@ shows up in game with no code changes.
 behind `zelka/body.svg`. Keep the canvas sizes so the parts line up. `zelka/victory.svg` is the
 victory pose.
 
-## Placeholders
+## How the art is made
 
-The current files are generated placeholders:
+The art is drawn in code as SVG (Flash-era cartoon style: thick dark-plum outlines, flat colours,
+one shade tone, white highlights). `scripts/art/` holds one module per group (Żelka, pies, bosses,
+effects, UI, backgrounds, comic) and `scripts/gen-art.mjs` writes every file and the image part of
+the manifest:
 
 ```sh
-node scripts/gen-placeholder-art.mjs    # SVGs
+node scripts/gen-art.mjs                # SVGs
 node scripts/gen-placeholder-audio.mjs  # MP3s (needs ffmpeg)
 ```
 
-Re-running these overwrites the files, so don't run them after real art or audio has replaced them.
+Re-running a script overwrites its files, so if you've replaced a file by hand, don't re-run it
+(or remove that file's `write(...)` call first).
+
+Splat, crumb, drop and confetti are drawn near-white because the game tints them per pie.
+Background layers tile horizontally, so their left and right edges must match.

@@ -1,3 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="48" viewBox="0 0 72 48">
-<rect x="3" y="3" width="66" height="42" rx="8" fill="#012169" stroke="#3b1033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 6 L66 42 M66 6 L6 42" stroke="#fff" stroke-width="8"/><path d="M6 6 L66 42 M66 6 L6 42" stroke="#c8102e" stroke-width="3"/><path d="M36 4 V44 M4 24 H68" stroke="#fff" stroke-width="12"/><path d="M36 4 V44 M4 24 H68" stroke="#c8102e" stroke-width="7"/><rect x="3" y="3" width="66" height="42" rx="8" fill="none" stroke="#3b1033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <clipPath id="f"><rect x="3" y="3" width="66" height="42" rx="8"/></clipPath>
+  <g clip-path="url(#f)">
+    <rect x="3" y="3" width="66" height="42" fill="#012169"/>
+    <path d="M0 0 L72 48 M72 0 L0 48" stroke="#fff" stroke-width="9"/>
+    <path d="M0 0 L36 24 M72 48 L36 24" stroke="#c8102e" stroke-width="3" transform="translate(-1.5 1)"/>
+    <path d="M72 0 L36 24 M0 48 L36 24" stroke="#c8102e" stroke-width="3" transform="translate(1.5 1)"/>
+    <path d="M36 0 V48 M0 24 H72" stroke="#fff" stroke-width="13"/>
+    <path d="M36 0 V48 M0 24 H72" stroke="#c8102e" stroke-width="7"/>
+  </g>
+  <rect x="3" y="3" width="66" height="42" rx="8" fill="none" stroke="#3b1033" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>
