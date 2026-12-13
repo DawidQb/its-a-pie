@@ -40,3 +40,20 @@ describe('asset manifest', () => {
     }
   });
 });
+
+describe('SVG files', () => {
+  // A malformed SVG fails to render silently in the browser, so catch it here.
+  const svgs = Object.values(manifest.images).map((i) => i.file);
+
+  it.each(svgs)('%s is well-formed (no duplicate attributes, balanced tags)', (file) => {
+    const src = fs.readFileSync(path.join(assetsDir, file), 'utf8');
+    expect(src).toMatch(/^<svg[\s>]/);
+    for (const tag of src.match(/<[a-zA-Z][^>]*>/g) ?? []) {
+      const names = [...tag.matchAll(/\s([a-zA-Z:-]+)=/g)].map((m) => m[1]);
+      expect(new Set(names).size, `${file}: ${tag.slice(0, 80)}`).toBe(names.length);
+    }
+    const opened = (src.match(/<[a-zA-Z][^>]*[^/]>|<[a-zA-Z]+>/g) ?? []).length;
+    const closed = (src.match(/<\/[a-zA-Z]+>/g) ?? []).length;
+    expect(closed, file).toBe(opened);
+  });
+});

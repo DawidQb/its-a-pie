@@ -37,8 +37,8 @@ Settle these in the ticket where they come up.
 | Question | Proposed answer | Ticket |
 |---|---|---|
 | Name entry on mobile: DOM input or in-game keyboard? | Hidden DOM `<input>`: native keyboard and Polish letters for free | #11 |
-| Żelka's animation: frames or a rig of SVG parts? | Decide before the manifest format is fixed | #3, #12 |
+| Żelka's animation: frames or a rig of SVG parts? | **Decided (#3):** rig of SVG parts (cape, hair, body) animated in code, plus a separate victory pose | #3, #12 |
 | L3 key change: pitch shift or separate track? | Separate pre-shifted track or stem (changing playback rate also speeds up the tempo) | #13 |
-| Does an enemy leaving the screen break the wave-clear bonus? | Yes | #4 |
-| Does play time include pauses and time before a continue? | Active play only | #4 |
+| Does an enemy leaving the screen break the wave-clear bonus? | **Decided (#4):** yes | #4 |
+| Does play time include pauses and time before a continue? | **Decided (#4):** active play only | #4 |
 | How are art and audio produced (procedural, AI tools, hand-made SVG)? | Open | #12, #13 |

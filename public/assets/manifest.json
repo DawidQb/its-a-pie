@@ -319,7 +319,11 @@
       "file": "audio/sfx/shot.mp3"
     },
     "sfx-splat": {
-      "variants": ["audio/sfx/splat-1.mp3", "audio/sfx/splat-2.mp3", "audio/sfx/splat-3.mp3"]
+      "variants": [
+        "audio/sfx/splat-1.mp3",
+        "audio/sfx/splat-2.mp3",
+        "audio/sfx/splat-3.mp3"
+      ]
     },
     "sfx-hurt": {
       "file": "audio/sfx/hurt.mp3"

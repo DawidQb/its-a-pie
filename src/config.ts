@@ -7,6 +7,7 @@ export const SceneKeys = {
   Preload: 'Preload',
   Menu: 'Menu',
   Game: 'Game',
+  Pause: 'Pause',
 } as const;
 
 export const BUILD_ID = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev';
