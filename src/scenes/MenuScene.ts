@@ -15,6 +15,7 @@ export class MenuScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.starting = false;
     this.add.image(GAME_WIDTH / 2, 170, Img.Logo);
 
     const play = this.add
@@ -45,7 +46,11 @@ export class MenuScene extends Phaser.Scene {
     audio().playMusic(Music.Menu);
   }
 
+  private starting = false;
+
   private startGame(): void {
+    if (this.starting) return;
+    this.starting = true;
     audio().playSfx(Sfx.Confirm);
     this.scene.start(SceneKeys.Game);
   }
