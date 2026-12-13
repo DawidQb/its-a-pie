@@ -11,6 +11,8 @@ export const SceneKeys = {
   Settings: 'Settings',
   Intro: 'Intro',
   HighScores: 'HighScores',
+  Victory: 'Victory',
+  Results: 'Results',
 } as const;
 
 export const BUILD_ID = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev';

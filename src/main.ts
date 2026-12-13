@@ -12,6 +12,8 @@ import { PauseScene } from './scenes/PauseScene';
 import { SettingsScene } from './scenes/SettingsScene';
 import { IntroScene } from './scenes/IntroScene';
 import { HighScoresScene } from './scenes/HighScoresScene';
+import { VictoryScene } from './scenes/VictoryScene';
+import { ResultsScene } from './scenes/ResultsScene';
 import { i18n } from './core/services';
 import { initRotateOverlay } from './ui/rotateOverlay';
 
@@ -39,7 +41,11 @@ const game = new Phaser.Game({
     SettingsScene,
     IntroScene,
     HighScoresScene,
+    VictoryScene,
+    ResultsScene,
   ],
+  // DOM elements for the name entry field (a real <input>, so any keyboard can type Polish).
+  dom: { createContainer: true },
 });
 
 // Handy for debugging in the browser console.

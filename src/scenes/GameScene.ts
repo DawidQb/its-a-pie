@@ -18,6 +18,7 @@ import { telegraph } from '../game/fx/telegraph';
 import { Hud } from '../game/Hud';
 import { InputController } from '../game/input/InputController';
 import { TouchControls } from '../game/input/TouchControls';
+import { summarizeRun } from '../game/runSummary';
 import { LEVELS, levelByNumber } from '../game/levels';
 import type { BossId, LevelDef } from '../game/levels/types';
 import { Parallax } from '../game/Parallax';
@@ -401,8 +402,7 @@ export class GameScene extends Phaser.Scene {
     if (this.level.number < LEVELS.length) {
       this.scene.restart({ level: this.level.number + 1, run: this.run } satisfies GameData);
     } else {
-      // The victory and results screens arrive with ticket #11.
-      this.scene.start(SceneKeys.Menu);
+      this.scene.start(SceneKeys.Victory, summarizeRun(this.run, true));
     }
   }
 
@@ -435,10 +435,11 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
-  /** Ends the run from the pause menu. The results screen arrives with ticket #11. */
+  /** Ends the run (pause menu or Try again screen): results, recording the level reached. */
   giveUp(): void {
+    this.disposeMenu?.();
     this.scene.stop(SceneKeys.Pause);
-    this.scene.start(SceneKeys.Menu);
+    this.scene.start(SceneKeys.Results, summarizeRun(this.run, false));
   }
 
   // ---- Shooting and movement
