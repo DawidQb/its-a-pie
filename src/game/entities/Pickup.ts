@@ -6,7 +6,6 @@ export const POWERUP_TEXTURE: Record<PowerUpId, string> = {
   rush: 'pu-rush',
   shield: 'pu-shield',
   heart: 'pu-heart',
-  bomb: 'pu-bomb',
 };
 
 const DRIFT = 90;

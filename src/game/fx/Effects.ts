@@ -75,38 +75,6 @@ export class Effects {
     this.drops.setParticleTint(filling).explode(Math.round(8 * size), x, y);
   }
 
-  /** Sprinkle Bomb: an expanding ring of sprinkles and a soft single flash (no strobing). */
-  bombBlast(x: number, y: number): void {
-    const ring = this.scene.add.graphics({ x, y }).setDepth(40);
-    const state = { r: 20, a: 1 };
-    this.scene.tweens.add({
-      targets: state,
-      r: 1500,
-      a: 0,
-      duration: 700,
-      ease: 'Cubic.Out',
-      onUpdate: () => {
-        ring.clear();
-        ring.lineStyle(40, 0xffd1ea, state.a * 0.7).strokeCircle(0, 0, state.r);
-        ring.lineStyle(12, 0xffffff, state.a).strokeCircle(0, 0, state.r);
-      },
-      onComplete: () => ring.destroy(),
-    });
-    const veil = this.scene.add
-      .rectangle(0, 0, this.scene.scale.width, this.scene.scale.height, 0xffffff, 0.35)
-      .setOrigin(0)
-      .setDepth(39);
-    this.scene.tweens.add({
-      targets: veil,
-      alpha: 0,
-      duration: 450,
-      onComplete: () => veil.destroy(),
-    });
-    for (let i = 0; i < 8; i++) {
-      this.sparkle(x + Math.cos(i) * 200 * (1 + (i % 3)), y + Math.sin(i * 2) * 200, 6);
-    }
-  }
-
   sparkle(x: number, y: number, count = 8): void {
     this.sparkles.explode(count, x, y);
   }

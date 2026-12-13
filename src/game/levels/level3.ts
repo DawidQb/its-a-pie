@@ -32,7 +32,7 @@ export const LEVEL_3: LevelDef = {
       ],
     },
     { at: 8, spawns: [{ type: 'meringue', y: 0.5, drop: 'triple' }] },
-    { at: 14, spawns: [{ type: 'shielded', y: 0.5, drop: 'bomb' }] },
+    { at: 14, spawns: [{ type: 'shielded', y: 0.5, drop: 'triple' }] },
     {
       at: 20,
       spawns: [
@@ -115,7 +115,7 @@ export const LEVEL_3: LevelDef = {
         { type: 'cream', y: 0.5 },
         { type: 'shielded', y: 0.25, delay: 1 },
         { type: 'shielded', y: 0.75, delay: 1.5 },
-        { type: 'tart', y: 0.5, delay: 4, drop: 'bomb' },
+        { type: 'tart', y: 0.5, delay: 4, drop: 'shield' },
       ],
     },
     {

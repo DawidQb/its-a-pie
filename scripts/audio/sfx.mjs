@@ -99,18 +99,6 @@ export function renderSfx() {
     hat(b, 0.18, 0.08, true);
   });
 
-  // Sprinkle bomb: deep boom, crackle, then twinkling sprinkles.
-  one('sfx-bomb', 'sfx/bomb.mp3', 1.4, (b) => {
-    kick(b, 0, 1, { punch: 0.8 });
-    puff(b, 0, 0.9, 2500, { vol: 0.6, decay: 4.5, fcEnd: 200 });
-    for (let i = 0; i < 10; i++)
-      voice(b, 0.25 + i * 0.07, 0.12, hz(note('C6') + [0, 4, 7, 12, 16][i % 5]), {
-        fm: { ratio: 3.5, index: 1, decay: 12 },
-        vol: 0.12,
-        env: { a: 0.002, d: 0.12, s: 0, r: 0.08 },
-      });
-  });
-
   // Shield pop: a bubble "bloop" up.
   one('sfx-shield-pop', 'sfx/shield-pop.mp3', 0.3, (b) => {
     voice(b, 0, 0.12, hz(note('C5')), {

@@ -16,16 +16,6 @@ write(
   <circle cx="26" cy="54" r="3" fill="#fff" opacity="0.5"/><circle cx="294" cy="54" r="3" fill="#fff" opacity="0.5"/>`,
 );
 write(
-  'ui-button-round',
-  'ui/button-round.svg',
-  120,
-  120,
-  `
-  <circle cx="60" cy="64" r="52" fill="${INK}" opacity="0.3"/>
-  <circle cx="60" cy="60" r="52" fill="#ff5fb4" fill-opacity="0.85" ${ink(5)}/>
-  <path d="M28 40 Q40 18 66 14" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.55"/>`,
-);
-write(
   'ui-pause',
   'ui/pause.svg',
   64,

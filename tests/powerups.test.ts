@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   DROP_CHANCE,
   HEART_FULL_BONUS,
-  MAX_BOMBS,
   POWERUP_DURATION_MS,
   PowerUps,
   pickPowerUp,
@@ -56,23 +55,13 @@ describe('PowerUps', () => {
     expect(r.hearts).toBe(MAX_HEARTS);
   });
 
-  it('stores up to 3 bombs and spends them', () => {
-    const p = new PowerUps();
-    for (let i = 0; i < 5; i++) p.apply('bomb', run());
-    expect(p.bombs).toBe(MAX_BOMBS);
-    expect(p.useBomb()).toBe(true);
-    expect(p.bombs).toBe(2);
-    p.bombs = 0;
-    expect(p.useBomb()).toBe(false);
-  });
-
   it('clear() drops everything (continue)', () => {
     const p = new PowerUps();
     const r = run();
-    (['triple', 'rush', 'shield', 'bomb'] as const).forEach((id) => p.apply(id, r));
+    (['triple', 'rush', 'shield'] as const).forEach((id) => p.apply(id, r));
     p.clear();
     expect(p.active()).toEqual([]);
-    expect(p.bombs).toBe(0);
+    expect(p.shield).toBe(false);
   });
 });
 
@@ -96,6 +85,6 @@ describe('drops', () => {
 
   it('every power-up can be picked', () => {
     const seen = new Set([0, 0.2, 0.45, 0.65, 0.8, 0.99].map((v) => pickPowerUp(() => v)));
-    expect(seen).toEqual(new Set(['triple', 'rush', 'shield', 'heart', 'bomb']));
+    expect(seen).toEqual(new Set(['triple', 'rush', 'shield', 'heart']));
   });
 });

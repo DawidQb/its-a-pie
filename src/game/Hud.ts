@@ -3,7 +3,7 @@ import { Img } from '../assets/keys';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 import { TextStyles } from '../ui/text';
 import { POWERUP_TEXTURE } from './entities/Pickup';
-import { MAX_BOMBS, POWERUP_DURATION_MS, type ActivePowerUp } from './powerups';
+import { POWERUP_DURATION_MS, type ActivePowerUp } from './powerups';
 import { MAX_HEARTS } from './RunState';
 
 const DEPTH = 100;
@@ -11,17 +11,15 @@ const DEPTH = 100;
 export interface HudState {
   score: number;
   hearts: number;
-  bombs: number;
   powerUps: ActivePowerUp[];
 }
 
 /**
- * HUD (PRD §11): hearts and bombs top-left, score top-centre, active power-ups with timers
+ * HUD (PRD §11): hearts top-left, score top-centre, active power-ups with timers
  * top-right (left of the touch pause button), boss bar with name at the bottom.
  */
 export class Hud {
   private readonly hearts: Phaser.GameObjects.Image[];
-  private readonly bombs: Phaser.GameObjects.Image[];
   private readonly score: Phaser.GameObjects.Text;
   private readonly powerSlots: {
     icon: Phaser.GameObjects.Image;
@@ -35,17 +33,11 @@ export class Hud {
     target: number;
   };
   private shownScore = 0;
-  private last = { hearts: MAX_HEARTS, bombs: 0, powerKey: '' };
+  private last = { hearts: MAX_HEARTS, powerKey: '' };
 
   constructor(private readonly scene: Phaser.Scene) {
     this.hearts = Array.from({ length: MAX_HEARTS }, (_, i) =>
       scene.add.image(40 + i * 46, 40, Img.HudHeart).setDepth(DEPTH),
-    );
-    this.bombs = Array.from({ length: MAX_BOMBS }, (_, i) =>
-      scene.add
-        .image(38 + i * 40, 86, Img.HudBomb)
-        .setDepth(DEPTH)
-        .setVisible(false),
     );
     this.score = scene.add
       .text(GAME_WIDTH / 2, 36, '0', TextStyles.hud)
@@ -87,11 +79,6 @@ export class Hud {
       const changed = this.hearts[Math.min(s.hearts, this.last.hearts)];
       if (changed) this.pop(changed);
       this.last.hearts = s.hearts;
-    }
-    if (s.bombs !== this.last.bombs) {
-      this.bombs.forEach((b, i) => b.setVisible(i < s.bombs));
-      if (s.bombs > this.last.bombs) this.pop(this.bombs[s.bombs - 1]);
-      this.last.bombs = s.bombs;
     }
     this.updatePowerUps(s.powerUps);
     this.updateScore(s.score, dt);
