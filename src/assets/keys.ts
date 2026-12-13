@@ -35,6 +35,7 @@ export const Img = {
   FlagPl: 'flag-pl',
   FlagEn: 'flag-en',
   Logo: 'logo',
+  LogoPie: 'logo-pie',
 } as const;
 
 export const Sfx = {
